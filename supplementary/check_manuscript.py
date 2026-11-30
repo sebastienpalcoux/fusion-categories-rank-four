@@ -11,6 +11,7 @@ from functools import cmp_to_key
 import csv
 import json
 from pathlib import Path
+import re
 import sympy as s
 
 ROOT=Path(__file__).resolve().parent
@@ -69,7 +70,14 @@ def check_stage_numbers(source,summary):
     expected_order=['rank_two','formal_codegree_dnumber','spherical_arithmetic',
                     'published_rank_four_families','central_induction']
     require([row['filter'] for row in summary['stages']]==expected_order,'unexpected filter order')
-    normalized=' '.join(source.split())
+    # Locate the classification by its label, independently of section
+    # numbering and of the sphericality arithmetic inserted before it.
+    label=re.search(r'\\label\s*\{sec:established\}',source)
+    require(label is not None,'cannot locate the classification section')
+    following=source[label.end():]
+    stop=re.search(r'\\(?:section\*?\s*\{|appendix\b|begin\s*\{thebibliography\})',following)
+    classification_source=following[:stop.start()] if stop else following
+    normalized=' '.join(classification_source.split())
     snippets={
       'rank_two':('excludes ${excluded}$ rings containing a rank-two', 'leaves ${remaining}$ rings.'),
       'formal_codegree_dnumber':('rules out ${excluded}$ fusion rings', 'It remains ${remaining}$ fusion rings.'),

@@ -1,0 +1,182 @@
+{
+  "all_checks_passed": true,
+  "status": "passed",
+  "python": "3.12.14",
+  "optimized": false,
+  "scope": "Exact finite arithmetic in the sphericality proof; categorical reductions are proved in the manuscript.",
+  "source_sha256": {
+    "quadratic_descent.py": "77b109a1f142222753ff67afe5c69795c7546d6ea6e5c55aa42b962b0704c68d",
+    "quartic_descent.py": "8e52ed7d68d25ef6aaf0c7ac9cdb9dd1addf173c8ed2da829613eea7c57e340d"
+  },
+  "quadratic": {
+    "signed_dimension_candidates": 7,
+    "signed_profiles": 4,
+    "dimension_tuples": 1,
+    "initial": [
+      [
+        5,
+        5,
+        1
+      ],
+      [
+        5,
+        10,
+        0
+      ],
+      [
+        5,
+        10,
+        2
+      ],
+      [
+        8,
+        8,
+        0
+      ],
+      [
+        8,
+        8,
+        2
+      ],
+      [
+        8,
+        16,
+        0
+      ],
+      [
+        12,
+        12,
+        0
+      ]
+    ],
+    "signed": [
+      [
+        5,
+        [
+          10,
+          0
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      [
+        5,
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      [
+        8,
+        [
+          16,
+          0
+        ],
+        [
+          48,
+          16
+        ]
+      ],
+      [
+        12,
+        [
+          12,
+          0
+        ],
+        [
+          24,
+          6
+        ]
+      ]
+    ],
+    "remaining": [
+      [
+        5,
+        [
+          10,
+          0
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ]
+    ]
+  },
+  "quartic": {
+    "ratio_polynomials": 131,
+    "norm_and_moment_tuples": 433,
+    "q_minimum_candidates": 6,
+    "positive_square_resultant_required": true,
+    "minimum_trace_q_squared": "69/109",
+    "trace_q_squared_upper_bound": "5/8",
+    "strict_gap": "7/872",
+    "profiles": [
+      {
+        "A": 8,
+        "B": 16,
+        "C": 8,
+        "H": 1,
+        "m2": 3,
+        "m3": 14,
+        "trace_q_squared": "11/17"
+      },
+      {
+        "A": 10,
+        "B": 21,
+        "C": 10,
+        "H": 1,
+        "m2": 4,
+        "m3": 27,
+        "trace_q_squared": "197/258"
+      },
+      {
+        "A": 12,
+        "B": 20,
+        "C": 9,
+        "H": 1,
+        "m2": 5,
+        "m3": 47,
+        "trace_q_squared": "69/109"
+      },
+      {
+        "A": 12,
+        "B": 26,
+        "C": 12,
+        "H": 1,
+        "m2": 5,
+        "m3": 44,
+        "trace_q_squared": "171/208"
+      },
+      {
+        "A": 12,
+        "B": 28,
+        "C": 12,
+        "H": 1,
+        "m2": 3,
+        "m3": 18,
+        "trace_q_squared": "19/30"
+      },
+      {
+        "A": 13,
+        "B": 36,
+        "C": 13,
+        "H": 1,
+        "m2": 5,
+        "m3": 39,
+        "trace_q_squared": "17/24"
+      }
+    ]
+  },
+  "seconds": 1.917
+}

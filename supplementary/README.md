@@ -1,11 +1,27 @@
 # Verification guide
 
-This supplement contains the bounded census, exact exclusion certificates,
-and programs used in *Classifying Grothendieck rings of pivotal fusion
-categories of rank four*. The mathematical arguments are in the unified
-`manuscript.tex`; the computations implement its finite search and exclusion
-criteria. Published existence results supply the categorifications of the
-fifteen surviving fusion rings.
+**General rank-four classification · 30 November 2026.**
+
+[Manuscript](../manuscript.pdf) · [Project overview](../README.md) ·
+[Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
+
+This supplement contains the sphericality arithmetic, bounded census, exact
+exclusion certificates, and programs for the classification of complex fusion
+categories of rank four. The mathematical arguments are in the unified
+`manuscript.tex`; the computations implement its finite arithmetic and
+exclusion criteria. Published existence results supply the categorifications
+of the fifteen surviving fusion rings.
+
+## Files at a glance
+
+| Material | Links |
+| --- | --- |
+| Full verification | [Runner](check.py) · [Report](verification_report.json) |
+| Section 3 arithmetic | [Guide](sphericality/README.md) · [Quadratic program](sphericality/quadratic_descent.py) · [Quartic program](sphericality/quartic_descent.py) · [Results](sphericality/results.json) |
+| Census | [Guide](census/README.md) · [8,977 fusion rings](census/data/rings.jsonl) · [Compressed data](census/data/rings.jsonl.gz) · [Multiplicity counts](census/data/counts.csv) |
+| Exclusions | [Classification guide](classification/README.md) · [Certificate ledger](classification/results/certificates.jsonl) · [Stage summary](classification/results/summary.json) |
+| Models | [Fusion tensors](classification/models.json) · [Displayed model data](model_table.json) |
+| Additional checks | [Independent audits](independent/README.md) · [Regression tests](tests/README.md) |
 
 ## Running the checks
 
@@ -17,8 +33,9 @@ python3 -m pip install -r supplementary/classification/requirements.txt
 python3 supplementary/check.py --workers 4
 ```
 
-This regenerates the census and certificates, replays them normally and under
-Python `-O`, runs the regression tests and separate audits, reproduces the
+This first verifies the sphericality arithmetic normally and under Python
+`-O`. It then regenerates the census and certificates, replays them in both
+modes, runs the regression tests and separate audits, reproduces the
 successive exclusion stages, and checks the numerical data in the manuscript.
 Python 3.10 or later and SymPy are required. Regeneration also requires a C++17
 compiler. The optional `python-flint` package accelerates exact arithmetic.
@@ -40,6 +57,38 @@ The runner records commands, exit statuses and timings in `validation/` and
 machine. Every accepted equality, sign and integer floor is checked exactly;
 rounded dimensions in the model table are only for display.
 
+## Sphericality arithmetic
+
+Section 3 proves that every complex fusion category of rank four admits a
+spherical structure. Its two finite calculations are in `sphericality/`:
+
+```sh
+python3 supplementary/sphericality/verify.py
+```
+
+The quadratic calculation gives **7** possible signed dimensions, **4**
+signed-codegree profiles, and **1** remaining dimension tuple. The manuscript
+identifies that tuple with the Fibonacci product and gives its spherical
+section. The quartic calculation gives **131** polynomials, **433**
+norm-and-moment tuples, and **6** candidates with `q` minimal at the least
+root of the polynomial. Every one has `Tr(q^2)` at least **69/109**,
+contradicting the signed Fourier upper bound **5/8**. The quartic resultant
+is required to be a positive square, as
+follows from the index identity for the signed order.
+
+Both programs use exact arithmetic and generate their candidates from the
+bounds proved in the manuscript. They use no fusion-ring census or
+classification certificates. `sphericality/results.json` records the source hashes,
+quadratic output, all six quartic profiles, and the exact gap **7/872**;
+`sphericality/results_optimized.json` records the replay under `-O`.
+The principal runner compares both outputs and includes their results in
+`verification_report.json`. See `sphericality/README.md` for the arithmetic
+conditions and the scope of the verification.
+
+After sphericality is established, the classification applies
+spherical-character tests to each ordinary ring in the bounded census.
+These tests are the arithmetic exclusion stage described below.
+
 ## Census and model data
 
 `census/data/rings.jsonl` contains one record for each of the 8,977 fusion rings
@@ -60,7 +109,7 @@ same data. The verifier checks their agreement, including all 59 multiplicity
 rows of the CSV. The uncompressed JSON hash is the portable data invariant;
 compressed bytes can depend on the compression library.
 
-The enumeration uses the two complete presentations in Section 5. Its generic
+The enumeration uses the two complete presentations in Section 6. Its generic
 exact row reduction, early dimension rejection and exhaustive free-coordinate
 loops are explained in `census/README.md`. `census/data/manifest.json` records
 source and data hashes. The census has no external data dependency.
@@ -76,7 +125,7 @@ has order ten and `PSU(2)_n` denotes the adjoint subcategory of `SU(2)_n`.
 
 ## Successive exclusion stages
 
-The revised order puts spherical-character arithmetic before the published
+The exclusion order puts spherical-character arithmetic before the published
 rank-four family classifications. Each row counts rings excluded for the
 first time at that stage.
 
@@ -145,7 +194,7 @@ that it is an actual irreducible factor and that its Galois group is
 nonabelian. The independent checker instead tests whether the factor splits
 in the field generated by one root: in irreducible degree three or four,
 normality of this root field is equivalent to abelianity of the splitting
-field. The revised pipeline does not use the earlier formal-codegree
+field. The pipeline does not use formal-codegree
 field-containment or degree-one prime-ideal tests.
 
 For a character orbit that passes the arithmetic tests, a
@@ -172,8 +221,8 @@ remaining low-part choice requires a verified obstruction.
 
 The local witnesses are `polynomial_row`, `third_indicator_row`,
 `fourth_indicator_row`, and `involution_moment`, corresponding to the
-second-, third- and fourth-indicator corollaries and the involution proposition
-in Section 3. A fourth-indicator witness records the integer floor and the
+second-, third- and fourth-indicator bounds and the involution proposition
+in Section 4. A fourth-indicator witness records the integer floor and the
 strict positive gap. Replay checks both inequalities defining that floor
 by exact signs at the Frobenius--Perron embedding. Boolean or noninteger floors
 are rejected. A missing or null obstruction is never accepted.
@@ -183,9 +232,9 @@ entry or minor rejection and the global moment estimates used for the
 theoretical dimension bound are not additional finite-stage filters.
 
 S(2) is excluded using the non-self-dual second-indicator inequality; the
-corresponding example in Section 3 gives the short calculation. R2 is excluded
-by the fourth-indicator corollary. Its four recorded low-part witnesses have
-floor 16 and positive gaps 108, 76, 44 and 44. The hand calculation in Section 3
+corresponding example in Section 4 gives the short calculation. R2 is excluded
+by the fourth-indicator bound. Its four recorded low-part witnesses have
+floor 16 and positive gaps 108, 76, 44 and 44. The hand calculation in Section 4
 uses the uniform lower bound `W_X >= 7+30*delta` and gives the contradiction
 `44 <= 0`. The independent fourth audit also retains symbolic consistency
 checks for a related family; the individual finite certificates suffice for
@@ -198,7 +247,8 @@ different implementations where indicated:
 
 | Program | Checks | Shared or mathematical inputs |
 | --- | --- | --- |
-| `census/verify_census.py` | Fusion axioms, distinct isomorphism classes, dimension certificates, hashes and derived data | Presentation and canonicalization utilities; coverage follows the exhaustive search in Section 5. |
+| `sphericality/verify.py` | Exact quadratic descent and quartic polynomial/moment enumeration, including the positive-square resultant and final Fourier contradiction | Sphericalization, Fourier estimates, field reductions, and the Fibonacci conclusion proved in Section 3; no census or classification imports. |
+| `census/verify_census.py` | Fusion axioms, distinct isomorphism classes, dimension certificates, hashes and derived data | Presentation and canonicalization utilities; coverage follows the exhaustive search in Section 6. |
 | `independent/independent_central_audit.py` | Arithmetic and induction certificates using spectral adjugates, resultant norms, full integer boxes and all low-row products before symmetry quotienting; separate root-field splitting check for cyclotomicity | SymPy and the mathematical criteria; no production imports. |
 | `independent/independent_fourth_audit.py` | Fourth-indicator polynomials and integer combination; R2 formal codegrees, low-weight bound, floor and every recorded fourth witness | Indicator and central-induction theorems; no production imports. |
 | `independent/independent_models.py` | Model-rule reconstruction and explicit fusion-ring isomorphisms | Published existence of the categorical models. |
@@ -219,7 +269,9 @@ actual test counts and rejection messages.
 multiplicities and exact dimensions. `check_manuscript.py` compares these data
 with the independent model report, checks census and filter totals, and checks
 the sharp-bound polynomial arithmetic. It validates only the designated
-numerical interfaces, not arbitrary mathematical prose.
+numerical interfaces, not arbitrary mathematical prose. Its classification
+checks locate the section by its LaTeX label, independently of its number.
+The sphericality arithmetic is verified separately by the principal runner.
 
 ```sh
 python3 supplementary/check_manuscript.py --write

@@ -123,7 +123,7 @@ require(sum(v*v for v in R2[1][:, 1]) == 7, 'wrong fourth tensor-power multiplic
 
 # For low dimensions 1+6delta, 2+6delta, 2+6delta the nonunit
 # multiplicities are respectively (a,6-2a,a) and (b,5-2b,b+1).
-# The first-column identity gives a+b+c=5, whence W_X=10-a+30delta.
+# The first-column identity gives a+b+c=5, whence FPdim(I(X)_low)=10-a+30delta.
 # Nonnegativity gives a<=3, without imposing any residual-Gram condition.
 low_choices = [(a0, b0, c0) for a0, b0, c0 in itertools.product(range(4), range(3), range(3))
                if a0+b0+c0 == 5]

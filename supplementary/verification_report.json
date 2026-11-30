@@ -7,13 +7,38 @@
   "python": "3.12.14",
   "steps": [
     {
+      "name": "sphericality_arithmetic",
+      "command": [
+        "python3",
+        "supplementary/sphericality/verify.py",
+        "--output",
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/sphericality/results.json"
+      ],
+      "return_code": 0,
+      "seconds": 1.997,
+      "log": "validation/sphericality_arithmetic.log"
+    },
+    {
+      "name": "sphericality_arithmetic_optimized",
+      "command": [
+        "python3",
+        "-O",
+        "supplementary/sphericality/verify.py",
+        "--output",
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/sphericality/results_optimized.json"
+      ],
+      "return_code": 0,
+      "seconds": 3.412,
+      "log": "validation/sphericality_arithmetic_optimized.log"
+    },
+    {
       "name": "census_verification",
       "command": [
         "python3",
         "supplementary/census/verify_census.py"
       ],
       "return_code": 0,
-      "seconds": 4.037,
+      "seconds": 3.696,
       "log": "validation/census_verification.log"
     },
     {
@@ -25,7 +50,7 @@
         "4"
       ],
       "return_code": 0,
-      "seconds": 7.491,
+      "seconds": 7.332,
       "log": "validation/certificate_verification.log"
     },
     {
@@ -37,10 +62,10 @@
         "--workers",
         "4",
         "--report",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/classification/results/verification_optimized.json"
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/classification/results/verification_optimized.json"
       ],
       "return_code": 0,
-      "seconds": 8.604,
+      "seconds": 8.299,
       "log": "validation/certificate_verification_optimized.log"
     },
     {
@@ -53,7 +78,7 @@
         "4"
       ],
       "return_code": 0,
-      "seconds": 20.87,
+      "seconds": 19.405,
       "log": "validation/stage_reproduction.log"
     },
     {
@@ -63,7 +88,7 @@
         "supplementary/tests/stages_regression.py"
       ],
       "return_code": 0,
-      "seconds": 6.921,
+      "seconds": 6.887,
       "log": "validation/stage_regressions.log"
     },
     {
@@ -72,10 +97,10 @@
         "python3",
         "supplementary/tests/regression.py",
         "--output",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/tests/results.json"
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/tests/results.json"
       ],
       "return_code": 0,
-      "seconds": 1.523,
+      "seconds": 1.283,
       "log": "validation/regression_tests.log"
     },
     {
@@ -85,10 +110,10 @@
         "-O",
         "supplementary/tests/regression.py",
         "--output",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/tests/results_optimized.json"
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/tests/results_optimized.json"
       ],
       "return_code": 0,
-      "seconds": 2.938,
+      "seconds": 2.944,
       "log": "validation/regression_tests_optimized.log"
     },
     {
@@ -96,14 +121,14 @@
       "command": [
         "python3",
         "supplementary/independent/independent_central_audit.py",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work",
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130",
         "--output",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/independent/results/independent_central_audit.json",
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/independent/results/independent_central_audit.json",
         "--workers",
         "4"
       ],
       "return_code": 0,
-      "seconds": 7.628,
+      "seconds": 7.604,
       "log": "validation/independent_central_audit.log"
     },
     {
@@ -111,12 +136,12 @@
       "command": [
         "python3",
         "supplementary/independent/independent_fourth_audit.py",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work",
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130",
         "--output",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/independent/results/independent_fourth_audit.json"
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/independent/results/independent_fourth_audit.json"
       ],
       "return_code": 0,
-      "seconds": 3.7,
+      "seconds": 3.683,
       "log": "validation/independent_fourth_audit.log"
     },
     {
@@ -124,12 +149,12 @@
       "command": [
         "python3",
         "supplementary/independent/independent_models.py",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work",
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130",
         "--output",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/independent/results/independent_models.json"
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/independent/results/independent_models.json"
       ],
       "return_code": 0,
-      "seconds": 0.422,
+      "seconds": 0.3,
       "log": "validation/independent_models.log"
     },
     {
@@ -138,10 +163,10 @@
         "python3",
         "supplementary/check_manuscript.py",
         "--output",
-        "/workspace/scratch/6fd3cbaf70d5/dedicated_work/supplementary/validation/manuscript_data_check.json"
+        "/workspace/scratch/87fc6e19601c/output/rank4_general_20261130/supplementary/validation/manuscript_data_check.json"
       ],
       "return_code": 0,
-      "seconds": 0.45,
+      "seconds": 0.393,
       "log": "validation/manuscript_data_check.log"
     }
   ],
@@ -153,15 +178,32 @@
     "S": 8883
   },
   "verified_filters": {
-    "formal_codegree_dnumber": 6541,
-    "spherical_arithmetic": 595,
-    "published_rank_four_families": 90,
     "model": 15,
     "central_induction": 60,
+    "published_rank_four_families": 90,
+    "formal_codegree_dnumber": 6541,
+    "spherical_arithmetic": 595,
     "rank_two": 1676
   },
   "arithmetic_backend": "sympy",
   "ordinary_and_optimized_replays": true,
+  "sphericality_arithmetic": {
+    "ordinary_and_optimized_replays": true,
+    "quadratic_stage_counts": [
+      7,
+      4,
+      1
+    ],
+    "quartic_stage_counts": [
+      131,
+      433,
+      6
+    ],
+    "positive_square_resultant_required": true,
+    "minimum_trace_q_squared": "69/109",
+    "trace_q_squared_upper_bound": "5/8",
+    "strict_gap": "7/872"
+  },
   "fresh_stage_reproduction": true,
   "stage_regression_tests": 7,
   "central_survivors": 15,
@@ -169,5 +211,5 @@
   "independent_arithmetic_records": 595,
   "independent_spherical_records": 655,
   "regression_tests_per_mode": 54,
-  "seconds": 64.591
+  "seconds": 67.246
 }

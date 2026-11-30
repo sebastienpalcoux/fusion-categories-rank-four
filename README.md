@@ -1,39 +1,112 @@
-# Pivotal fusion categories of rank four
+# Fusion categories of rank four
 
 Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis,
-*Classifying Grothendieck rings of pivotal fusion categories of rank four*.
+*Classifying Grothendieck rings of fusion categories of rank four*.
 
-**Authors' revision · 9 November 2026.**
+**General rank-four classification · 30 November 2026.**
+
+Repository: <https://github.com/sebastienpalcoux/fusion-categories-rank-four>
 
 [Read the manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) ·
-[Verification guide](supplementary/README.md) ·
-[arXiv record](https://arxiv.org/abs/2609.33272)
+[Verification guide](supplementary/README.md)
 
-The manuscript classifies the Grothendieck rings of pivotal fusion categories
-of rank four over ℂ. Its theoretical bound FPdim < 3,600 reduces the problem
-to a finite census of **8,977 rings**, with **8,962 exclusions and 15 models**.
-Published existence results provide categorifications of the surviving rings.
-The code checks the finite census, exclusion certificates, model tensors and
-displayed numerical data; it does not formally certify the categorical proofs.
+The manuscript proves that every complex fusion category of rank four admits
+a spherical structure. It consequently classifies the Grothendieck rings
+without a pivotality assumption: there are **15**, each with a unitary
+realization. Its bound FPdim < 3,600 reduces the classification to a complete
+census of **8,977 rings**, with **8,962 exclusions and 15 models**. The final
+sharp bounds are FPdim ≤ 24 + 12√3 and multiplicity ≤ 6.
+The unitary-realization statement concerns the rings; it does not assert that
+every categorification of a surviving ring is unitary.
+
+## Manuscript, code and data
+
+| Material | Files and guide |
+| --- | --- |
+| Manuscript | [PDF](manuscript.pdf) · [Self-contained LaTeX source](manuscript.tex) |
+| Complete verification | [Guide](supplementary/README.md) · [Runner](supplementary/check.py) · [Requirements](supplementary/classification/requirements.txt) · [Report](supplementary/verification_report.json) |
+| Section 3 arithmetic | [Guide](supplementary/sphericality/README.md) · [Quadratic calculation](supplementary/sphericality/quadratic_descent.py) · [Quartic calculation](supplementary/sphericality/quartic_descent.py) · [Exact results](supplementary/sphericality/results.json) |
+| Census of 8,977 rings | [Guide and generator](supplementary/census/README.md) · [JSONL data](supplementary/census/data/rings.jsonl) · [Compressed data](supplementary/census/data/rings.jsonl.gz) · [Counts by multiplicity](supplementary/census/data/counts.csv) |
+| Classification and certificates | [Code guide](supplementary/classification/README.md) · [Certificate ledger](supplementary/classification/results/certificates.jsonl) · [Stage summary](supplementary/classification/results/summary.json) |
+| Fifteen model rings | [Fusion data](supplementary/classification/models.json) · [Manuscript table data](supplementary/model_table.json) · [Independent reconstruction](supplementary/independent/independent_models.py) |
+| Additional checks | [Independent audits](supplementary/independent/README.md) · [Regression tests](supplementary/tests/README.md) |
+
+## Organization
+
+1. Introduction and the fifteen-ring classification statement.
+2. Preliminaries on fusion rings and fusion categories.
+3. Existence of spherical structures.
+4. Central induction and indicator inequalities.
+5. A uniform dimension bound.
+6. Finite classification.
+
+Section 3 follows the preliminaries and is organized around a sharper
+dichotomy: a rank-four category has a pseudo-unitary Galois conjugate, or
+has global dimension 5 and the Fibonacci-product fusion ring. It reuses
+the existing character identities, d-number criterion and rank-two input.
+The later dimension bound applies this theorem directly.
+
+Section 4 derives the second- and third-indicator bounds from one
+nonnegative polynomial, then gives the fourth-indicator and induction-row
+criteria. Its weighted sums feed Section 5: the fusion matrix of the simple
+object of largest dimension becomes singular, and its two possible ranks are excluded by matrix
+minors and a negative eigenvalue.
+All theoretical arguments are in the manuscript. The supplement contains
+executable arithmetic, data and certificates.
 
 ## Reproduce the checks
 
-From this directory:
+Use Python 3.10 or later. From this directory:
 
 ```sh
 python3 -m pip install -r supplementary/classification/requirements.txt
 python3 supplementary/check.py --verify-only --workers 4
 ```
 
-To regenerate the census and certificates as well, omit `--verify-only`.
-Add `--deep` for the unpruned census comparison, exhaustive small parameter
-boxes and strict dimension-boundary checks. Python 3.10 or later and SymPy
-are required; regeneration and the additional deep checks require a C++17
-compiler. See the [verification guide](supplementary/README.md) for the full
-scope, data format and individual commands.
+The common runner checks the Section 3 arithmetic, the bounded census,
+all exclusion certificates, stage counts, independent audits, model tensors
+and displayed manuscript data. To run only the Section 3 arithmetic:
 
-Keep `manuscript.tex` beside `supplementary/` when copying the package: the
-runner checks the manuscript against the verified structured data.
+```sh
+python3 supplementary/sphericality/verify.py
+```
 
-This pivotal paper is separate from the
-[general rank-four classification and its replay packages](https://github.com/sebastienpalcoux/grothendieck-ring-classification/tree/main/manuscripts/rank4).
+The quadratic calculation gives 7 initial possibilities, 4 signed profiles
+and 1 surviving dimension tuple. The quartic calculation gives
+131 polynomials, 433 norm-and-moment tuples and 6 candidates. Every
+quartic candidate violates the signed conductor estimate: the exact minimum
+of `Tr(q^2)` is 69/109, strictly greater than 5/8 by 7/872. All six profiles
+are displayed in the manuscript. These programs do not import the fusion-ring
+census or its classification certificates.
+
+To regenerate the census and classification certificates as well, omit
+`--verify-only`. Add `--deep` for the unpruned census comparison, exhaustive
+small parameter boxes and strict dimension-boundary checks. Regeneration
+and the additional deep checks require a C++17 compiler. The full scope,
+formats and commands are documented in the verification guide.
+
+Keep `manuscript.tex` beside `supplementary/`: the common runner checks its
+numbers and table against the verified structured data. The delivered
+reports record the actual Python version, inputs, arithmetic results and
+verification status. These checks establish the stated finite calculations;
+they do not formally certify the categorical arguments.
+
+## Build the manuscript
+
+With a standard LaTeX installation, run this command twice:
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
+```
+
+The bibliography is included in `manuscript.tex`; BibTeX is not required.
+The manuscript uses the supplied 11-point AMS article format and standard
+one-inch margins on all four sides. The compiled manuscript has 20 pages.
+
+## Provenance
+
+This release, dated **30 November 2026**, extends the authors' revised
+DPP manuscript of 9 November 2026 from pivotal categorifications to all
+complex fusion categories of rank four.
+
+The manuscript retains the general research-assistance disclosure.

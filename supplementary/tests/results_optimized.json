@@ -2,7 +2,7 @@
   "all_checks_passed": true,
   "tests": 54,
   "optimized_python": true,
-  "seconds": 1.133,
+  "seconds": 1.077,
   "results": [
     {
       "test": "d-number witness invariant under factor order",

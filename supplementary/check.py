@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate and verify the bounded census, certificates, and model matches.
+"""Verify sphericality arithmetic, the bounded census, certificates, and models.
 
 All reported classification counts are read from freshly verified outputs.
 Use --deep for the unpruned and exhaustive-small-box cross-checks.
@@ -62,6 +62,10 @@ def main():
             raise RuntimeError(f'{label} failed; see {logfile}')
 
     try:
+        run('sphericality_arithmetic','sphericality/verify.py',
+            '--output',ROOT/'sphericality/results.json')
+        run('sphericality_arithmetic_optimized','sphericality/verify.py',
+            '--output',ROOT/'sphericality/results_optimized.json',optimized=True)
         if not args.verify_only or args.deep:
             run('linear_box_regression','tests/linear_box_regression.py')
         if not args.verify_only:
@@ -92,9 +96,14 @@ def main():
         classification=load(ROOT/'classification/results/verification.json')
         optimized=load(ROOT/'classification/results/verification_optimized.json')
         summary=load(ROOT/'classification/results/summary.json')
+        sphericality=load(ROOT/'sphericality/results.json')
+        sphericality_optimized=load(ROOT/'sphericality/results_optimized.json')
         for result in [census,classification,optimized,load(ROOT/'tests/results.json'),
-                       load(ROOT/'tests/results_optimized.json')]:
+                       load(ROOT/'tests/results_optimized.json'),sphericality,sphericality_optimized]:
             require(result['all_checks_passed'], 'a component has not passed')
+        require(all(sphericality[key]==sphericality_optimized[key]
+                    for key in ['quadratic','quartic','source_sha256']),
+                'optimization changed sphericality arithmetic')
         require(classification['verified_filters']==optimized['verified_filters'], 'optimization changed outcomes')
         staged=load(evidence/'stages/all.json')
         require(staged['all_checks_passed'] and staged['model_records_replayed']==15, 'staged reproduction failed')
@@ -120,6 +129,18 @@ def main():
                        'verified_filters':classification['verified_filters'],
                        'arithmetic_backend':classification['arithmetic_backend'],
                        'ordinary_and_optimized_replays':True,
+                       'sphericality_arithmetic':{
+                           'ordinary_and_optimized_replays':True,
+                           'quadratic_stage_counts':[
+                               sphericality['quadratic'][key] for key in
+                               ['signed_dimension_candidates','signed_profiles','dimension_tuples']],
+                           'quartic_stage_counts':[
+                               sphericality['quartic'][key] for key in
+                               ['ratio_polynomials','norm_and_moment_tuples','q_minimum_candidates']],
+                           'positive_square_resultant_required':sphericality['quartic']['positive_square_resultant_required'],
+                           'minimum_trace_q_squared':sphericality['quartic']['minimum_trace_q_squared'],
+                           'trace_q_squared_upper_bound':sphericality['quartic']['trace_q_squared_upper_bound'],
+                           'strict_gap':sphericality['quartic']['strict_gap']},
                        'fresh_stage_reproduction':True,
                        'stage_regression_tests':load(ROOT/'tests/stages_results.json')['tests'],
                        'central_survivors':len(staged['model_endpoint']['models']),
@@ -134,6 +155,7 @@ def main():
         report['seconds']=round(time.monotonic()-started,3)
         write(report_path,report)
     print(f'PASS: {report["rings"]:,} rings; {report["excluded"]:,} exclusions; {report["models"]} model rings.')
+    print('Sphericality arithmetic passed: quadratic 7 -> 4 -> 1; quartic 131 -> 433 -> 6; Tr(q^2) >= 69/109 > 5/8.')
     print(f'Total time: {report["seconds"]} seconds. Evidence: {report_path}')
 
 if __name__=='__main__':

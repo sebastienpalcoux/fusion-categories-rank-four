@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,microtype}
 \usepackage[margin=1in]{geometry}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,allcolors=blue,linktoc=page]{hyperref}
 \usepackage{enumitem}
 \usepackage[section]{placeins}
 \setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
@@ -27,9 +27,9 @@
 \newcommand{\Near}{\mathrm{NG}}
 \numberwithin{equation}{section}
 \allowdisplaybreaks
-\hypersetup{pdftitle={Classifying Grothendieck rings of pivotal fusion categories of rank four},pdfauthor={Jingcheng Dong, Sebastien Palcoux, and Arnaud Plessis}}
+\hypersetup{pdftitle={Classifying Grothendieck rings of fusion categories of rank four},pdfauthor={Jingcheng Dong, Sebastien Palcoux, and Arnaud Plessis}}
 
-\title[Pivotal Grothendieck rings of rank four]{Classifying Grothendieck rings of pivotal fusion categories of rank four}
+\title[Grothendieck rings of rank four]{Classifying Grothendieck rings of fusion categories of rank four}
 \author{Jingcheng Dong}
 \address{College of Mathematics and Statistics, and Center for Applied Mathematics of Jiangsu Province, Nanjing University of Information Science and Technology, Nanjing 210044, China}
 \email{jcdong@nuist.edu.cn}
@@ -40,18 +40,26 @@
 \address{Beijing Institute of Mathematical Sciences and Applications, Huairou District, Beijing 101408, China}
 \email{plessis@bimsa.cn}
 \subjclass[2020]{Primary 18M20; Secondary 16Z05, 18M15}
-\keywords{fusion category, Grothendieck ring, Frobenius--Schur indicator, central induction}
+\keywords{fusion category, spherical structure, Grothendieck ring, Frobenius--Schur indicator, central induction}
 \date{}
 \begin{document}
 \begin{abstract}
-We classify the Grothendieck rings of pivotal fusion categories of rank four over the complex field. There are exactly fifteen, each admitting a unitary categorification. 
-This classification is obtained in two stages. 
-The first consists in proving that the global Frobenius--Perron dimension of the Grothendieck ring of any pivotal fusion category of rank four is less than $3600$. 
-The second uses known and new exclusion criteria to show that, among all fusion rings of rank four with global Frobenius--Perron dimension less than $3600$, only fifteen admit a pivotal categorification.
+We prove that every fusion category of rank four over the complex field
+admits a spherical structure and classify its possible Grothendieck rings.
+There are exactly fifteen, each admitting a unitary categorification.
+The existence of a spherical structure follows by comparing ordinary and
+signed formal codegrees of the sphericalization; conductor estimates
+reduce the remaining cases to exact quadratic and quartic calculations.
+Central induction and Frobenius--Schur indicators then give a uniform
+Frobenius--Perron dimension bound. A \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/data/rings.jsonl}{complete finite census}, together
+with arithmetic and categorical exclusion criteria, yields the
+classification. The resulting sharp bounds are $24+12\sqrt3$ for the
+global Frobenius--Perron dimension and $6$ for the multiplicity.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{2}
 \tableofcontents
+\clearpage
 
 \section{Introduction}
 Fusion categories over the complex field connect representation theory
@@ -72,18 +80,26 @@ Fixing the rank alone does not bound the multiplicity of an abstract
 fusion ring: the rank-two rings with $x^2=1+ax$ exist for every
 $a\in\Z_{\geq0}$. A finite classification of Grothendieck rings of fixed rank therefore requires
 constraints coming from categorifiability.
-In rank four, we obtain, thanks to the interaction between arithmetic constraints, the characters of Grothendieck rings, and the Frobenius-Schur indicators, that the global Frobenius--Perron dimension of the Grothendieck ring of any pivotal fusion category of rank four is less than $3600$.  
-It leads to the following classification.
+Our first step is to prove that every rank-four fusion category admits
+a spherical structure (Theorem~\ref{thm:sphericality}). The proof uses
+sphericalization and the arithmetic of ordinary and signed formal
+codegrees; it does not use a rank-four classification. Once a spherical
+structure is available, central induction and Frobenius--Schur indicators
+give the uniform bound $\FPdim(\mathcal C)<3600$. A \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/data/rings.jsonl}{complete census}
+below this bound then gives the following result.
 
 \begin{theorem}\label{thm:main}
-Up to fusion ring isomorphism, there are fifteen fusion rings of rank four that admit a pivotal categorification; they are listed in Table~\ref{tab:models}. Each of them admits a unitary categorification.
+Up to fusion ring isomorphism, exactly fifteen fusion rings of rank four
+admit a categorification. They are listed in Table~\ref{tab:models},
+and each admits a unitary categorification.
 \end{theorem}
 
-The theorem classifies fusion rings, with all categorifications of the
-same fusion ring counted once.
-It also establishes that the existence of a
-pivotal categorification is equivalent, in rank four, to the existence of
-a unitary categorification. 
+The theorem classifies Grothendieck rings, counting all categorifications
+of the same ring once. Thus categorifiability, spherical
+categorifiability and unitary categorifiability are equivalent
+properties of a rank-four fusion ring. The assertion about unitary
+realizations concerns the rings; it does not assert that every
+categorification is unitary.
 
 \begin{table}[ht]
 \centering\small
@@ -120,7 +136,7 @@ The table also records references for the construction of each of these fifteen 
 \end{table}
 
 \begin{remark}\label{rem:sharp}
-For pivotal fusion categories of rank four, Table~\ref{tab:models} gives the sharp bounds $\mu(K_0(\mathcal C))\leq6$ and $\FPdim(\mathcal C)\leq24+12\sqrt3$, both attained by the near-group fusion ring of type $(C_3,6)$.
+For fusion categories of rank four, Table~\ref{tab:models} gives the sharp bounds $\mu(K_0(\mathcal C))\leq6$ and $\FPdim(\mathcal C)\leq24+12\sqrt3$, both attained by the near-group fusion ring of type $(C_3,6)$.
 \end{remark}
 
 From now on, all fusion categories are over $\C$. 
@@ -135,30 +151,36 @@ Edie-Michell--Izumi--Penneys \cite{EIP} classified
 $\Z/2\Z$-quadratic unitary fusion categories. In particular, the ring
 $S(2)$, already present as $K_2(2)$ in Larson's list
 \cite[Theorem~1.1(6)]{Larson}, was excluded from unitary categorification. 
-Example \ref{ex:S(2)} explains how a short calculation allows to rule out $S(2)$ from a pivotal categorification. 
+Example~\ref{ex:S(2)} gives a short calculation excluding $S(2)$ from categorification.
 Further classification results appear in \cite{DongChenWang,DongSelfDual4}. 
 
-We now conclude this introduction by outlining the organization of the paper. 
-Section \ref{sec:spherical} sets out the basic terminology for fusion rings and fusion categories, then recalls several well-known results on categorifiable fusion rings. 
-Section \ref{sec:central} establishes new inequalities, based on the Frobenius--Schur indicators, that must be satisfied by any pseudo-unitary fusion category of a given rank. 
-Section \ref{sec:uniform} contains the crucial statement: the global Frobenius--Perron dimension of any pivotal fusion category of rank four is less than $3600$. 
-The non-self-dual case follows from Larson \cite{Larson}, the self-dual pivotal, but not pseudo-unitary, case is handled by an arithmetic argument, and the remaining case involves inequalities coming from Section \ref{sec:central}.
-The final Section \ref{sec:established} provides Python commands to find all fusion rings of rank four whose global Frobenius--Perron dimension is less than $3600$; there are $8977$. 
-However, with the help of other commands, we will see that $8962$ of them violate at least one of the properties of pivotal fusion categories stated in Sections \ref{sec:spherical} and \ref{sec:central}. Theorem \ref{thm:main} then follows. 
+Section~\ref{sec:spherical} recalls the categorical and arithmetic
+preliminaries. Section~\ref{sec:sphericality} proves existence of
+spherical structures: a comparison of two character tables reduces the
+problem to quadratic and quartic fields, and conductor estimates make
+the remaining arithmetic finite. This argument adapts the dimension-block
+method of \cite{SchopierayBlock} to the two quotients of the
+sphericalization. Section~\ref{sec:central} derives indicator
+inequalities from a common positivity argument. Section~\ref{sec:uniform}
+combines their weighted sums with the spectrum of the largest fusion
+matrix to prove the uniform dimension bound.
+Finally, Section~\ref{sec:established} enumerates the $8977$ fusion
+rings below this bound and excludes $8962$ of them, leaving precisely
+the fifteen rings in Table~\ref{tab:models}.
 
 \subsection*{Code, data and certificates}
-\hypertarget{code-data-certificates}{}
-The programs and supporting files for the finite verification in
-Section~\ref{sec:established} are available at
-\begin{center}
-\url{https://github.com/sebastienpalcoux/pivotal-fusion-categories-rank-four}.
-\end{center}
-The repository contains the
-\href{https://github.com/sebastienpalcoux/pivotal-fusion-categories-rank-four/blob/main/supplementary/check.py}{verification runner},
-\href{https://github.com/sebastienpalcoux/pivotal-fusion-categories-rank-four/tree/main/supplementary/census/data}{census data},
-\href{https://github.com/sebastienpalcoux/pivotal-fusion-categories-rank-four/blob/main/supplementary/classification/results/certificates.jsonl}{exclusion certificates}
-and a \href{https://github.com/sebastienpalcoux/pivotal-fusion-categories-rank-four/blob/main/supplementary/README.md}{verification guide}
-with installation and reproduction instructions.
+The \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/tree/main}{GitHub repository}
+contains the \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/tree/main/supplementary/sphericality}{exact arithmetic checks}
+for Section~\ref{sec:sphericality}, the
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/data/rings.jsonl}{finite census},
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/tree/main/supplementary/classification}{classification code}
+and \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/classification/results/certificates.jsonl}{exclusion certificates}
+for Section~\ref{sec:established}, and the
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/check.py}{common verification runner}.
+The \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/README.md}{verification guide} explains
+installation, the scope of each check and the commands for reproduction.
+All theoretical reductions are proved in the manuscript; the programs
+carry out the specified finite calculations.
 
 \section{Preliminaries on fusion rings and fusion categories}\label{sec:spherical}
 
@@ -250,21 +272,8 @@ is equivalent to these dimensions being real.
 A pseudo-unitary fusion category admits a canonical spherical structure
 with simple dimensions equal to $1,\FPdim([V_1]), \dots, \FPdim([V_{r-1}])$ \cite[Proposition~9.5.1]{EGNO}.
 
-\subsection{Reductions} 
-Theorem \ref{thm:uniform} establishes that any fusion ring $R$ of rank four admitting a pivotal categorification must satisfy $\FPdim(R) < 3600$.
-To obtain such a bound, we need to reduce the problem to a setting with more favorable hypotheses. 
-This is the purpose of this subsection. 
-For example, for rank-four fusion rings, pivotal categorifiability and spherical categorifiability coincide.
-
-\begin{lemma}\label{lem:spherical}
-Every pivotal fusion category of rank four admits a spherical structure.
-\end{lemma}
-\begin{proof}
-A pivotal fusion category admitting no spherical structure has at
-least five isomorphism classes of simple objects \cite[\S7, Lemma~4]{HaggeHong}.
-\end{proof}
-
-We now explain that if $\dim(\mathcal{C})$ and $\FPdim(\mathcal{C})$ have the same minimal polynomial over $\Q$, then we may assume without loss of generality that $\mathcal{C}$ is pseudo-unitary. 
+The following observation lets us apply pseudo-unitary arguments after
+Galois conjugation without changing the fusion ring.
 
 \begin{lemma}\label{lem:galois-reduction}
 Let $\mathcal C$ be a fusion category.
@@ -277,11 +286,12 @@ The preceding identities give
 $\dim(\mathcal C^\sigma)=\sigma(\dim(\mathcal C))=\FPdim(\mathcal C)=\FPdim(\mathcal C^\sigma)$.
 \end{proof}
 
-\subsection{Restrictions} \label{sub-sec2.4}
-As we will see in Section \ref{sec:established}, there are $8977$ fusion rings of rank four whose global Frobenius--Perron dimension is less than $3600$. 
-We can now check one by one whether these fusion rings admit a pivotal categorification. 
-This subsection reviews exclusion criteria that reduce the list of potential candidates to $75$.
-The indicator inequalities of the next section will rule out another $60$.
+\subsection{Restrictions on categorifiability}\label{sub-sec2.4}
+The finite classification in Section~\ref{sec:established} uses the
+following restrictions. Once the spherical structure of
+Theorem~\ref{thm:sphericality} is available, these criteria reduce the
+$8977$ rings in the \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/data/rings.jsonl}{census} to $75$. The indicator inequalities of
+Section~\ref{sec:central} exclude another $60$.
 
 \begin{theorem} \label{prop:subring-Fibo} \textnormal{(Ostrik, \cite[Main Theorem, p.~178]{OstrikRank2})}
 A fusion ring with basis $\{1,x\}$ and fusion rule $x^2=1+ax$ is
@@ -313,10 +323,8 @@ $(a,b)\in\{(0,0),(0,1),(1,0),(1,1),(2,2)\}$
 \cite[Theorem~2.4]{EIP}.
 \end{enumerate}
 
-Up to fusion ring isomorphism, Theorem \ref{thm:main} classifies all fusion rings of rank four admitting a pivotal categorification.
-Any such categorification must be spherical by Lemma \ref{lem:spherical}. 
-Hence, for our purposes, it is particularly relevant to study the properties of a spherical fusion category $\mathcal{C}$ whose Grothendieck ring is commutative, as we do in the remainder of this subsection. 
-
+For the remaining restrictions, let $\mathcal C$ be a spherical fusion
+category with commutative Grothendieck ring.
 Put $c_i=\dim_{\mathcal C}(V_i)$ for every $i\in\{0,\dots,r-1\}$. 
 Note that $c_i=c_{i^*}$ for all $i$ and that $\dim(\mathcal C)=\sum_i c_i^2$. 
 The $c_i$ are nonzero totally real algebraic integers \cite[\S2.1]{OstrikRank3}.
@@ -349,221 +357,684 @@ if and only if the splitting field of $\prod_j(t-f_j)$ is abelian.
 This polynomial is the characteristic polynomial of the Casimir matrix
 and has degree four in our computation.
 
-\section{Central induction and indicator inequalities}\label{sec:central}
-Let $\mathcal C$ be a pseudo-unitary fusion category, equipped with its
-canonical spherical structure, and put $D=\FPdim(\mathcal C)$.
-Let $F:\mathcal Z(\mathcal C)\to\mathcal C$ be the forgetful functor
-and $I$ its right adjoint. For a simple object $A$ of the center, write
-$\theta_A$ for its twist and $[I(V):A]$ for its multiplicity in $I(V)$.
-We use the following identities:
-\[
- \sum_A[I(V):A]\FPdim(A)=D\FPdim(V),\qquad
- \sum_A[I(V):A]\FPdim(A)\theta_A^n=D\nu_n(V)\quad(n\geq1).
-\]
-The first follows from
-$FI(V)\cong\bigoplus_{X\in\mathcal O(\mathcal C)}X\otimes V\otimes X^*$
-\cite[Proposition~2.4]{OstrikRank3}; the second is the indicator formula
-\cite[Theorem~4.1]{NgSchauenburg}. The twists are roots of unity
-\cite[Theorem~5.5]{NgSchauenburg}, and all simple summands of $I(1)$
-have twist one \cite[Theorem~2.5]{OstrikRank3}.
+\clearpage
+\section{Existence of spherical structures}\label{sec:sphericality}
 
-The \emph{low part} of $I(V)$ consists of its simple summands that also
-occur in $I(1)$, with their multiplicities in $I(V)$:
+\begin{theorem}\label{thm:sphericality}
+Every fusion category $\mathcal C$ of rank four admits a spherical structure.
+More precisely, either $\mathcal C$ has a pseudo-unitary Galois conjugate, or
 \[
- I_{\mathrm{low}}(V)
- =\bigoplus_{A\in\mathcal O(I(1))}A^{\oplus[I(V):A]}.
+ \dim(\mathcal C)=5,\qquad
+ K_0(\mathcal C)\cong K_0(\Fib\boxtimes\Fib),\qquad
+ \FPdim(\mathcal C)=\frac{15+5\sqrt5}{2}.
 \]
-Here $\mathcal O(I(1))$ denotes the simple support of $I(1)$.
-Write $d_V=\FPdim(V)$ and $W_V=\FPdim(I_{\mathrm{low}}(V))$.
-For a root of unity $\zeta$, let $I(V)_\zeta$ be the sum of the simple
-summands of $I(V)$ with twist $\zeta$, again with their multiplicities.
-Thus $I_{\mathrm{low}}(V)$ is a direct summand of $I(V)_1$.
+\end{theorem}
 
-\begin{proposition}[Polynomial indicator bounds]\label{lem:indicator-polynomials}
-Let $V\in\mathcal C$ and let
+Every Galois conjugate of $\dim(\mathcal C)$ is at most $\FPdim(\mathcal C)$ \cite[Proposition~8.21]{ENO}.
+If equality occurs, Lemma~\ref{lem:galois-reduction} gives a pseudo-unitary
+Galois conjugate, whose spherical structure transports to $\mathcal C$.
+After Galois conjugation, we may therefore assume throughout the proof that
+\begin{equation}\label{eq:sph-strict}
+ \sigma(\dim(\mathcal C))<\FPdim(\mathcal C)\quad\text{for every embedding }\sigma,
+ \qquad \dim(\mathcal C)=\max_\sigma\sigma(\dim(\mathcal C)).
+\end{equation}
+We will show that only the Fibonacci-product ring remains, and construct
+a spherical structure in that case. The field reductions leave just two
+possibilities: a quadratic field, handled in Section~\ref{sec:sph-quadratic},
+and a quartic field, excluded in Section~\ref{sec:sph-quartic}.
+
+\subsection{Two character tables and one comparison}
+The sphericalization $\mathcal S\to\mathcal C$ has two lifts of each
+simple, differing by an invertible object $\varepsilon$ of dimension $-1$
+\cite[Proposition~5.14]{ENO}. Choose lifts of $V_0=\one,\ldots,V_3$
+compatibly with duality. Write $x_i$ for their spherical dimensions and
+$d_i=\FPdim(V_i)$. Sphericalization preserves squared norms
+\cite[Remark~3.1]{ENO}, so
 \[
- P(z)=c_0+\sum_{k=1}^n(c_kz^k+\overline{c_k}z^{-k}),
- \qquad c_0\in\mathbb R,\quad c_k\in\C,
+ \FPdim(\mathcal C)=\sum_i d_i^2,\qquad \dim(\mathcal C)=\sum_i x_i^2,\qquad \dim(\mathcal S)=2\dim(\mathcal C).
 \]
-be nonnegative on the unit circle. Then
+Putting $\varepsilon=1$ or $-1$ in $K_0(\mathcal S)$ gives the ordinary
+ring $R=K_0(\mathcal C)$ and a signed ring $T$.
+Its coefficients satisfy $|T_{ij}^k|\le N_{ij}^k$ and
+$T_{ij}^k\equiv N_{ij}^k\pmod2$. Our goal is to choose the lifts so that
+$T_{ij}^k=N_{ij}^k$: they then form a spherical tensor subcategory
+mapping equivalently to $\mathcal C$.
+
+The signed ring has the positive definite pairing $\tau(ab^*)$, where
+$\tau$ extracts the unit coefficient. Its complex algebra is semisimple;
+its dimension is four and it has the character $(x_i)$, so it is
+commutative, as is $R$. The character identities of Section~\ref{sec:spherical}
+therefore apply to both rings. In particular,
+\begin{equation}\label{eq:sph-trace}
+ \tau(a)=\sum_\chi\frac{\chi(a)}{f_\chi}.
+\end{equation}
+Their characters are cyclotomic \cite[Theorem~8.51]{ENO}, and their
+codegrees are totally positive $d$-numbers: $2f_\chi$ is a codegree of
+$\mathcal S$, so Theorem~\ref{prop:d-number} applies.
+
+Here is the comparison between the two tables. Let
+$F:Z(\mathcal S)\to\mathcal S$ be forgetful, with right adjoint $I$.
+Each ordinary or signed character $\chi$ labels a distinct simple
+$A_\chi\subset I(\one)$ of multiplicity one, dimension $\dim(\mathcal C)/f_\chi$ and
+twist one \cite[Theorems~2.5 and~2.13]{OstrikRank3}. For the normalized
+modular matrix,
+\begin{equation}\label{eq:sph-central}
+ S_{A_\chi,W}=\frac{\chi(F(W))}{2f_\chi},\qquad
+ S_{0W}=\frac{\dim W}{2\dim(\mathcal C)}.
+\end{equation}
+The central lift $J$ of $\varepsilon$ has dimension and twist $-1$.
+Thus $I(\varepsilon)=JI(\one)$ and $I(\one)$ have disjoint supports,
+since their constituents have opposite dimension signs; also
+$\theta_{JA_\chi}=\chi(\varepsilon)$.
+
+Put $L=\Q(x_i)$ and let $B_\sigma$ label the signed character
+$\sigma(x_i)$. All codegrees lie in the totally real abelian field $L$,
+and $\dim(\mathcal C)/f_\chi$ is integral. Symmetry of \eqref{eq:sph-central} gives
+\begin{equation}\label{eq:sph-column}
+ \chi(F(B_\sigma))=\frac{f_\chi}{\sigma f_\chi},\qquad
+ \frac{\dim(\mathcal C)}{\sigma(\dim(\mathcal C))}\le\frac{\FPdim(\mathcal C)}{\sigma(\FPdim(\mathcal C))}.
+\end{equation}
+The signed image $b_\sigma$ of $F(B_\sigma)$ is a unit of $T$, since its
+regular determinant is $\prod_{\chi\,\mathrm{signed}}f_\chi/\sigma f_\chi=1$.
+Every $F(A_\chi)$ has unit coefficient one and no $\varepsilon$ constituent.
+We also use $c_1$, the signed image of the ordinary Frobenius--Perron
+constituent $F(A_{(d_i)})$. For every signed character $\rho$, symmetry gives
+\begin{equation}\label{eq:sph-positive}
+ \rho(c_1)=f_\rho\FPdim(F(A_\rho))/\FPdim(\mathcal C)>0.
+\end{equation}
+Thus these values are totally positive algebraic integers.
+
+\subsection{Why only two number fields remain}
+\emph{A common field.}
+Put $K=\Q(\FPdim(\mathcal C))$ and $K_+=\Q(d_i)$; central induction gives $K\subseteq K_+,L$.
+If $K_+\ne K$, the dimensional grading is nontrivial
+\cite[\S1.2]{GannonSchopieray}. If $L\ne K$, choose $\sigma\ne1$ fixing
+$\FPdim(\mathcal C)$. Equation~\eqref{eq:sph-column} makes $F(B_\sigma)=\one$.
+Its nontrivial central structure is a tensor automorphism of the identity.
+Its half-braiding with $\varepsilon$ is trivial, since
+$S_{J,B_\sigma}/S_{0,B_\sigma}=-1=\dim J$.
+It therefore descends to a nontrivial grading of $\mathcal C$.
+
+Such a grading always yields a pseudo-unitary Galois conjugate in rank
+four. Its components have equal Frobenius--Perron dimension
+\cite[Proposition~8.20]{ENO}. Neutral rank one or three gives weak
+integrality: in rank three, $YX=m_YX$ for the unique outside simple
+makes all neutral dimensions integral. A rank-two neutral component is
+pointed or Fibonacci by Theorem~\ref{prop:subring-Fibo}. The pointed
+case is again weakly integral. In the Fibonacci case there are no singleton components, and its action on the
+two outside simples is $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$;
+equal component dimensions give $1,1,\varphi,\varphi$, where
+$\varphi=(1+\sqrt5)/2$. Apply \cite[Lemma~3.1]{Schopieray}.
+These possibilities contradict \eqref{eq:sph-strict}. Thus
 \[
- P(1)W_V\leq D\left(c_0d_V+
-                    2\operatorname{Re}\sum_{k=1}^n c_k\nu_k(V)\right).
+ K=K_+=L,\qquad 2\le d:=[K:\Q]\le4.
 \]
-For every root of unity $\zeta$, one also has
+Degree one is weakly integral and has already been excluded. Set
 \[
- P(1)\FPdim(I(V)_\zeta)
- \leq D\left(c_0d_V+
-       2\operatorname{Re}\sum_{k=1}^n c_k\zeta^{-k}\nu_k(V)\right).
+ p=\FPdim(\mathcal C)^{-1},\qquad q=\dim(\mathcal C)^{-1},\qquad \alpha=\dim(\mathcal C)/\FPdim(\mathcal C).
 \]
-\end{proposition}
+All traces and norms below are from $K$ to $\Q$.
+Induction makes $\alpha$ a totally positive algebraic integer.
+Equation~\eqref{eq:sph-column} says that both $q$ and $\alpha$ take their
+least conjugate at the chosen embedding; moreover $\alpha<1$.
+
+\emph{Removing rational complementary codegrees.}
+Suppose $d=2$ or $3$ and the signed codegrees outside the dimension
+orbit are rational. Write $s=\Tr(p)$, $t=\Tr(q)$, and let $c_\sigma$
+be the signed image of $F(A_{\sigma(d_i)})$.
+In \eqref{eq:sph-trace} for $c_1$, the dimension orbit contributes $s$.
+By \eqref{eq:sph-positive}, each complementary Galois orbit contributes
+an average of at least one. The rational weights $1/f_\rho$ therefore
+give $s\le t$.
+If $\dim(\mathcal C)$ is rational, $\Tr(\alpha)=\dim(\mathcal C)s\le \dim(\mathcal C)t=d$, forcing $\alpha=1$
+by the norm inequality, a contradiction.
+
+Otherwise $c_\sigma b_\sigma^{-1}\in T$ has dimension coordinate
+$\sigma\alpha$ and complementary contribution $1-s$ to its unit
+coefficient. It is a positive integer, since $0<s<1$ and
+$\Tr(q\sigma\alpha)>0$. Consequently
+\begin{equation}\label{eq:sph-shift}
+ \Tr(q\sigma\alpha)\ge s=\Tr(q\alpha).
+\end{equation}
+But $q$ and $\alpha$ have distinct conjugates, both least at index zero.
+Order them so that $q_0<q_1$ or $q_0<q_1<q_2$.
+Swapping the quadratic indices decreases the trace by
+$(\alpha_1-\alpha_0)(q_1-q_0)>0$.
+In degree three, the cyclic pairing decreases it by
+$(\alpha_1-\alpha_0)(q_1-q_0)+(\alpha_2-\alpha_0)(q_2-q_1)>0$.
+This contradicts \eqref{eq:sph-shift}.
+
+Degree three is therefore impossible. In degree two, only
+$T\otimes\Q=K\times K$ with irrational complementary codegrees remains;
+in degree four, both rational algebras are $K$. In both cases all
+characters are real, so all simples are self-dual.
+
+\subsection{Two conductor estimates}
+The codegrees cannot vary arbitrarily under Galois conjugation.
+The following bounds quantify this restriction. For a nontrivial
+character $\eta$ of $G=\operatorname{Gal}(K/\Q)$, of conductor $c$, put
+\[
+ \mathcal F_\pm(\eta)=\sum_{\rho\,\text{ordinary/signed}}
+ \left|\sum_{\sigma\in G}\frac{\eta(\sigma)}{\sigma f_\rho}\right|^2,
+\]
+where $+$ denotes ordinary characters and $-$ signed characters.
+\begin{lemma}\label{lem:sph-fourier}
+One has
+\begin{equation}\label{eq:sph-fourier}
+ \mathcal F_-+2\mathcal F_+\le\frac{4d}{c},\qquad
+ \mathcal F_-\le\frac{d\gcd(c,4)}c.
+\end{equation}
+\end{lemma}
 \begin{proof}
-The indicator formula and $|\theta_A|=1$ give
-\[
- \sum_A[I(V):A]\FPdim(A)P(\theta_A)
- =D\left(c_0d_V+2\operatorname{Re}\sum_{k=1}^n c_k\nu_k(V)\right).
-\]
-Every term on the left is nonnegative. The summands from $I(1)$ all
-have twist one, so keeping only those terms gives the first inequality.
-For the second, replace $P(z)$ by $P(\zeta^{-1}z)$ and keep the terms
-with $\theta_A=\zeta$.
+Use the unitary congruence representation of $Z(\mathcal S)$
+\cite[Proposition~2.12]{ENO}, \cite[Theorem~II]{DLN}.
+Write $U(b)=\left(\begin{smallmatrix}1&b\\0&1\end{smallmatrix}\right)$,
+$L(b)=U(b)^{\mathsf t}$ and $H(u)=\operatorname{diag}(u,u^{-1})$ in
+$\mathrm{SL}_2(\Z/N)$.
+If a unit vector $v$ is fixed by $U(k)$ and satisfies $H(u)v=\eta(u)v$,
+the projection $P_k$ onto the $U(k)$-fixed space satisfies
+\begin{equation}\label{eq:sph-projection}
+ \|P_kSv\|^2\le\gcd(c,k^2)/c\qquad(k=1,2).
+\end{equation}
+Indeed, this squared norm averages $\langle v,L(b)v\rangle$ over
+$b\in k(\Z/N)$. The identity
+$U(x)L(b)=L(b/u)H(u)U(x/u)$, with $u=1+bx$ and $x\in k(\Z/N)$,
+permits every unit $u\equiv1\pmod{\gcd(kb,N)}$.
+Averaging over each gcd stratum therefore cancels unless $c\mid kb$.
+The surviving fraction is $\gcd(c,k^2)/c$, and each summand has modulus
+at most one.
+
+The rows $B_\sigma$ form the Galois orbit of the vacuum row. Hence
+$v=d^{-1/2}\sum_\sigma\eta(\sigma)e_{B_\sigma}$ is twist-fixed and
+is an eigenvector for the $H(u)$ with character $\eta$ up to inversion
+\cite[Lemmas~2.1 and~3.1]{SchopierayBlock}.
+Its $S$-coordinate at $A_\rho$ is
+$(2\sqrt d)^{-1}\sum_\sigma\eta(\sigma)/\sigma f_\rho$.
+For ordinary $\rho$, the distinct label $JA_\rho$ is also twist-fixed
+and contributes equally. Applying \eqref{eq:sph-projection} with $k=1$
+gives the first bound.
+
+For the second, use
+$v_-=(2d)^{-1/2}\sum_\sigma\eta(\sigma)(e_{B_\sigma}-e_{JB_\sigma})$.
+The ratios $S_{J,W}/S_{0,W}=\pm1$ are rational, so $v_-$ has the same
+$H(u)$-eigenvalues and is fixed by the squared twist. At $A_\rho$ this
+ratio is $\rho(\varepsilon)$; thus $v_-$ selects precisely the signed
+characters. Both $A_\rho$ and $JA_\rho$ contribute equally, giving the total
+$\mathcal F_-/d$. Apply \eqref{eq:sph-projection} with $k=2$.
 \end{proof}
 
-We obtain the polynomials used below by taking squared moduli.
-For $Q(z)=\sum_{j=0}^n a_jz^j$ and $|z|=1$,
+\subsection{The quadratic case: a Fibonacci product}\label{sec:sph-quadratic}
+Write $c=\operatorname{disc}(K)$, use primes for conjugation, and denote
+the complementary signed codegrees by $G_0>G_0'$.
+
+\emph{First bound $\dim(\mathcal C)$.}
+Use the reciprocal gaps and the remaining signed mass
 \[
- |Q(z)|^2=c_0+\sum_{k=1}^n(c_kz^k+\overline{c_k}z^{-k}),\qquad
- c_0=\sum_{j=0}^n|a_j|^2,\quad
- c_k=\sum_{j=0}^{n-k}a_{j+k}\overline{a_j}.
+ \delta=q'-q\ge0,\qquad \Delta=p'-p>0,\qquad w=1-q-q'>0.
 \]
-Here $\overline z=z^{-1}$; this Laurent expansion is an identity on
-the unit circle.
+Put $r=\alpha'=\dim(\mathcal C)'/\FPdim(\mathcal C)'$. Since $0<\alpha<1$ is totally positive integral,
+its trace is at least three. Trace three forces norm one; larger trace
+gives $r>3$. Thus
+\[
+ r\ge(3+\sqrt5)/2,\qquad \Delta\ge r\delta,\qquad
+ \Tr(p)>\Tr(q),\qquad \delta+w=1-2/\dim(\mathcal C).
+\]
+The $d$-number property makes $u=G_0/G_0'>1$ a totally positive unit.
+Write $2u=U+V\sqrt c$, where $U=u+u^{-1}$ and $V\in\Z_{>0}$,
+and put $\lambda=(U-2)/(U+2)$; thus
+$((G_0')^{-1}-G_0^{-1})^2=\lambda w^2$.
+The conductor estimates become
+\begin{equation}\label{eq:sph-quadratic}
+ 2\Delta^2+\delta^2+\lambda w^2\le4/c,\qquad
+ \delta^2+\lambda w^2\le\gcd(c,4)/c.
+\end{equation}
+
+For $c=5,8,12$, respectively, $\lambda\ge5/9,8/9,3/4$.
+Here is one integrality argument for all three cases.
+The complementary values $\xi,\xi'$ on $c_1$ are totally positive
+algebraic integers and satisfy
+$\xi/G_0+\xi'/G_0'=1-\Tr(p)<w$.
+Consequently
+\[
+ 0<\ell_u(\xi):=\frac{\xi+u\xi'}{1+u}
+   =\Tr\!\left(\frac{\xi}{1+u}\right)<1.
+\]
+For the least totally positive units greater than one, $\varphi^2$,
+$3+2\sqrt2$ and
+$2+\sqrt3$, this functional takes the values $a$, $a-b$ and $a-b$
+on $a+b\varphi$, $a+b\sqrt2$ and $a+b\sqrt3$, respectively, for
+$a,b\in\Z$.
+It is therefore integer-valued, a contradiction. Thus $u$ is at least
+the square of the least unit, giving the three bounds.
+
+Apply weighted Cauchy--Schwarz to \eqref{eq:sph-quadratic}, using
+$\Delta\ge r\delta$ and $2r^2+1>14$. It gives
+\[
+\begin{array}{c|ccccc}
+c&5&8&12&\ge13\text{ odd}&\ge24\text{ even}\\\hline
+(\delta+w)^2\le&14/25&67/112&59/126&6/13&1/2
+\end{array}
+\]
+Here $\lambda\ge1/5$ always, and for even $c\ge24$ the equation
+$U^2-cV^2=4$ gives $U\ge6$, hence $\lambda\ge1/2$.
+The largest entry is $67/112<49/81$. Since $\delta+w=1-2/\dim(\mathcal C)\ge0$,
+we obtain $\dim(\mathcal C)<9$.
+
+\emph{There are only four signed profiles.}
+Write $\dim(\mathcal C)=(a+b\sqrt c)/2$ and $n=\operatorname{N}(\dim(\mathcal C))$.
+Orthogonality of a quadratic character row and its conjugate gives
+$c\mid a$. Together with integrality and the $d$-number condition,
+\[
+ a<18,\quad a\equiv bc\pmod2,\quad
+ 1<\dim(\mathcal C)'\le \dim(\mathcal C)<9,\quad n\mid a^2.
+\]
+These leave seven possibilities for $\dim(\mathcal C)$.
+For $G_0=(h+j\sqrt c)/2$ with norm $m$, induction and
+$\Tr(1/\dim(\mathcal C))+\Tr(1/G_0)=1$ require only
+\[
+ m\mid n,\qquad h=m(1-a/n)\in\Z_{>0},\qquad
+ h^2-4m=cj^2,\quad j\in\Z_{>0}.
+\]
+The resulting four profiles are
+\[
+\begin{array}{c|c|c|r}
+c&\dim(\mathcal C)&G_0&n\\\hline
+5&5&(15+5\sqrt5)/2&25\\
+5&5+\sqrt5&5+\sqrt5&20\\
+8&8&24+16\sqrt2&64\\
+12&6&12+6\sqrt3&36
+\end{array}
+\]
+The last two have $(G_0^{-1}-(G_0')^{-1})^2=4/c$, contradicting
+\eqref{eq:sph-quadratic}. For $\FPdim(\mathcal C)=(A+B\sqrt c)/2$ of norm $\ell$,
+we need only
+$\ell\mid n$, $0<A<\ell$, $c\mid A$, $A^2-4\ell=cB^2$,
+$B>0$ and $\FPdim(\mathcal C)>\dim(\mathcal C)$.
+The strict inequality $A<\ell$ expresses $\Tr(1/\FPdim(\mathcal C))<1$, since two
+ordinary characters lie outside the dimension orbit.
+For $n=20$ these force $\FPdim(\mathcal C)=\dim(\mathcal C)$, which is excluded; for $n=25$ they give
+\[
+ \dim(\mathcal C)=5,\qquad \FPdim(\mathcal C)=(15+5\sqrt5)/2.
+\]
+These small integer calculations are reproduced in
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/sphericality/quadratic_descent.py}{\texttt{quadratic\_descent.py}}.
+
+\emph{The lifts now close under tensor products.}
+For the three nonunit dimensions $(a_i+b_i\sqrt5)/2$, orthogonality gives
+$\sum b_i^2=3$ and $\sum a_i^2=11$.
+Since $|d_i'|\le d_i$, they are $\varphi,\varphi,\varphi^2$.
+Dimensions and reciprocity force $A^2=\one+A$, $B^2=\one+B$, $AB=Z$.
+Choose the lifts of $A,B$ to satisfy the first two identities, then take
+$Z=A\otimes B$. Associativity gives all other ordinary products.
+Thus the ring is the Fibonacci product and these four lifts give a
+spherical structure.
+
+\subsection{The quartic case: six impossible profiles}\label{sec:sph-quartic}
+Here $R\otimes\Q=T\otimes\Q=K$ and $\Tr(p)=\Tr(q)=1$.
+The signed image of $F(A_{(d_i)})$ identifies $\alpha$ with an element
+of the order $T$, whose coefficient functional is $\tau(z)=\Tr(qz)$.
+In particular, $\alpha$ is a totally positive $d$-number.
+The orthonormal trace pairings give
+$\operatorname{disc}(R)=\operatorname{N}(\FPdim(\mathcal C))$ and
+$\operatorname{disc}(T)=\operatorname{N}(\dim(\mathcal C))$, so
+$H:=\operatorname{N}(\alpha)$ is an integer square: discriminants
+of orders in the same field differ by a rational square.
+
+\emph{The ratio $\alpha$ generates $K$.}
+Otherwise some $\sigma\ne1$ fixes it. Equality in
+\eqref{eq:sph-column} makes the constituents of $F(B_\sigma)$ have
+spherical dimensions equal to their Frobenius--Perron dimensions.
+Their images form a proper fusion subcategory of $\mathcal C$, since $\dim(\mathcal C)<\FPdim(\mathcal C)$;
+it is nontrivial because $\FPdim(\mathcal C)/\sigma(\FPdim(\mathcal C))>1$.
+Its rational ring is a proper subfield of $K$, hence quadratic.
+The injective dimension map into $K$ excludes a nonunit invertible,
+so the subcategory is Fibonacci by Theorem~\ref{prop:subring-Fibo}.
+Thus $\FPdim(\mathcal C)/\sigma(\FPdim(\mathcal C))=1+n\varphi$ for $n\ge1$.
+This totally positive unit has norm $1+n-n^2=1$ from $\Q(\varphi)$,
+so $n=1$. Multiplying around the $\sigma$-orbit shows
+$\sigma\varphi\ne\varphi$. Let $f$ be the Fibonacci simple and put
+$x=\FPdim(X)$ for the other simples $X,fX$. Reciprocity gives
+\[
+ \FPdim(\mathcal C)=(1+\varphi^2)(1+x^2),\qquad x^2=1+(a+b\varphi)x,
+ \quad a,b\in\Z_{\ge0}.
+\]
+The equality $\FPdim(\mathcal C)/\sigma(\FPdim(\mathcal C))=1+\varphi$ forces $\sigma x=\pm x$,
+hence $b=0$ or $2a+b=0$. The rank-two subring $X^2=\one+aX$
+then has $a\le1$, contradicting $[K:\Q]=4$.
+
+\emph{The trace of $\alpha$ is at most thirteen.}
+For every $g\ne1$, the signed conductor estimate gives
+\[
+ |2(q+gq)-1|\le1/\sqrt2.
+\]
+For an involution, use the quadratic character trivial on it, whose
+conductor is odd and at least five or even and at least eight.
+For order four, use the real and imaginary parts of a faithful Fourier
+coefficient; its conductor is at least fifteen, and at least sixteen
+if divisible by four, so $2\gcd(c,4)/c\le1/2$.
+Put $b=\min_{g\ne1}gq$. Since $q\le b$, $q+b\ge(1-1/\sqrt2)/2$
+and $\Tr(q\alpha)=1$, we get
+\[
+ 4<A:=\Tr(\alpha)
+ \le\alpha+\frac{1-q\alpha}{b}
+ \le1+\frac{1-q}{b}\le\frac2{q+b}\le8+4\sqrt2<14.
+\]
+The middle inequality uses $(b-q)(1-b-q)\ge0$.
+Thus $5\le A\le13$.
+
+\emph{Two moments determine the remaining data.}
+Let $P=X^4-AX^3+BX^2-CX+H$ be the minimal polynomial of $\alpha$.
+The positive integers $m_i=\Tr(q\alpha^i)$ satisfy $m_0=m_1=1$ and
+\[
+ 2\le m_2<A,\qquad m_2^2\le m_3<Am_2.
+\]
+Partial fractions recover $q$ from $m_2,m_3$:
+\begin{equation}\label{eq:sph-recovery}
+ q=\frac{W(\alpha)}{P'(\alpha)},\qquad
+ W=X^3+(1-A)X^2+(B-A+m_2)X+m_3-Am_2+B-C.
+\end{equation}
+It remains to enumerate $5\le A\le13$ and positive integers
+\[
+ B\le6(A/4)^2,\quad C\le4(A/4)^3,\quad
+ H\le(A/4)^4,\quad H\text{ square},\quad H^j\mid a_j^4\ (j=1,2,3),
+\]
+where $(a_1,a_2,a_3)=(A,B,C)$. Require that $P$ be irreducible,
+with four positive roots, one below one, and that its resolvent
+$Z^3-BZ^2+(AC-4H)Z+4BH-A^2H-C^2$ have an integer root.
+The last condition is necessary for an abelian quartic Galois group.
+For each permitted $m_2,m_3$, require
+\[
+ r_0=\operatorname{Res}(P,W)\text{ a positive square},\qquad
+ n=\operatorname{disc}(P)/r_0\in\Z_{>0},\quad H\mid n.
+\]
+Indeed, $n=\operatorname{N}(\dim(\mathcal C))$, $n/H=\operatorname{N}(\FPdim(\mathcal C))$ and
+$r_0=[T:\Z[\alpha]]^2$. Finally, require $q$ to be positive at all
+roots of $P$ and least at the least root.
+
+The exact calculation in \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/sphericality/quartic_descent.py}{\texttt{quartic\_descent.py}} gives $131$
+polynomials, $433$ moment tuples, and the following six profiles,
+all with $H=1$:
+\[
+\begin{array}{c|c|c}
+(A,B,C)&(m_2,m_3)&\Tr(q^2)\\\hline
+(8,16,8)&(3,14)&11/17\\
+(10,21,10)&(4,27)&197/258\\
+(12,20,9)&(5,47)&69/109\\
+(12,26,12)&(5,44)&171/208\\
+(12,28,12)&(3,18)&19/30\\
+(13,36,13)&(5,39)&17/24
+\end{array}
+\]
+Each violates the signed conductor estimate. Indeed, write
+$\widehat q(\eta)=\sum_g\eta(g)gq$.
+The signed characters form one orbit, so
+$\mathcal F_-(\eta)=4|\widehat q(\eta)|^2$. Thus every nontrivial
+$\eta$ satisfies $|\widehat q(\eta)|^2\le\gcd(c,4)/c\le1/2$.
+Parseval and $\Tr(q)=1$ therefore imply
+\[
+ \Tr(q^2)=\frac{1+\sum_{\eta\ne1}|\widehat q(\eta)|^2}{4}
+ \le\frac58<\frac{69}{109}.
+\]
+This excludes the quartic case and completes the proof of
+Theorem~\ref{thm:sphericality}.
+
+
+\section{Central induction and indicator inequalities}\label{sec:central}
+Throughout this section, $\mathcal C$ is pseudo-unitary and carries its
+canonical spherical structure. Let
+$F:Z(\mathcal C)\to\mathcal C$ be forgetful, with right adjoint $I$.
+We first bound the part of $I(V)$ already visible in $I(1)$, then express
+these bounds using fusion rules and formal codegrees.
+
+\subsection{Positive polynomials and twist weights}
+For $V\in\mathcal C$ and a simple $A\in Z(\mathcal C)$, write
+$\theta_A$ for the twist of $A$. The dimensions and indicators of $V$
+are the weighted twist sums
+\[
+\begin{aligned}
+ \sum_A[I(V):A]\FPdim(A)&=\FPdim(\mathcal C)\FPdim(V),\\
+ \sum_A[I(V):A]\FPdim(A)\theta_A^n&=\FPdim(\mathcal C)\nu_n(V)\quad(n\ge1).
+\end{aligned}
+\]
+The first identity follows from
+$FI(V)\cong\bigoplus_{X\in\mathcal O(\mathcal C)}X\otimes V\otimes X^*$
+\cite[Proposition~2.4]{OstrikRank3}; the second is
+\cite[Theorem~4.1]{NgSchauenburg}. All weights are nonnegative, the
+twists are roots of unity \cite[Theorem~5.5]{NgSchauenburg}, and every
+simple summand of $I(1)$ has twist one
+\cite[Theorem~2.5]{OstrikRank3}.
+
+For a root of unity $\zeta$, define the \emph{low part} and the
+\emph{twist-$\zeta$ part} of $I(V)$ by
+\[
+ I(V)_{\mathrm{low}}
+ =\bigoplus_{A\in\mathcal O(I(1))}A^{\oplus[I(V):A]},\qquad
+ I(V)_\zeta=\bigoplus_{\theta_A=\zeta}A^{\oplus[I(V):A]}.
+\]
+Here $\mathcal O(I(1))$ denotes the simple support of $I(1)$; both
+parts retain the multiplicities in $I(V)$. Write $d_V=\FPdim(V)$.
+Thus $I(V)_{\mathrm{low}}$ is a direct summand of $I(V)_1$, and
+$\FPdim(I(V)_{\mathrm{low}})\le\FPdim(I(V)_1)$.
+
+\begin{proposition}[Polynomial indicator bounds]\label{lem:indicator-polynomials}
+Let
+\[
+ P(z)=c_0+\sum_{k=1}^n(c_kz^k+\overline{c_k}z^{-k}),\qquad
+ c_0\in\mathbb R,\quad c_k\in\C,
+\]
+be nonnegative on the unit circle. For every root of unity $\zeta$,
+\[
+ P(1)\FPdim(I(V)_\zeta)
+ \le \FPdim(\mathcal C)\left(c_0d_V+
+       2\operatorname{Re}\sum_{k=1}^n c_k\zeta^{-k}\nu_k(V)\right).
+\]
+For $\zeta=1$, the left side may be replaced by $P(1)\FPdim(I(V)_{\mathrm{low}})$.
+\end{proposition}
+\begin{proof}
+The weighted twist identities give
+\[
+ \sum_A[I(V):A]\FPdim(A)P(\zeta^{-1}\theta_A)
+ =\FPdim(\mathcal C)\left(c_0d_V+
+       2\operatorname{Re}\sum_{k=1}^n c_k\zeta^{-k}\nu_k(V)\right).
+\]
+Every term on the left is nonnegative. Keep only the terms with
+$\theta_A=\zeta$, or only the low part when $\zeta=1$.
+\end{proof}
+
+We use squared moduli $P=|Q|^2$, expanding them on the unit circle
+with $\overline z=z^{-1}$.
 
 \begin{remark}[Vanishing indicators]\label{rem:vanishing-indicators}
-If $\nu_1(V)=\cdots=\nu_m(V)=0$ for an integer $m\geq1$, apply
-Proposition~\ref{lem:indicator-polynomials} to
+If $\nu_1(V)=\cdots=\nu_m(V)=0$ for $m\ge1$, apply the proposition to
 \[
  |1+z+\cdots+z^m|^2
- =(m+1)+\sum_{k=1}^m(m+1-k)(z^k+z^{-k})
+ =(m+1)+\sum_{k=1}^m(m+1-k)(z^k+z^{-k}).
 \]
-to obtain
+Since its value at one is $(m+1)^2$, this gives
 \[
- (m+1)W_V\leq Dd_V,\qquad
- (m+1)\FPdim(I(V)_\zeta)\leq Dd_V.
+ (m+1)\FPdim(I(V)_\zeta)\le \FPdim(\mathcal C)d_V,
+ \qquad (m+1)\FPdim(I(V)_{\mathrm{low}})\le \FPdim(\mathcal C)d_V.
 \]
 For $m=1$, the low-part bound is the estimate in
 \cite[proof of Theorem~2.21]{OstrikRank3}; the extension to twist
 sectors was suggested by Andrew Schopieray. For a direct sum of
-non-self-dual simples, one can take $m=2$, by additivity of indicators
+non-self-dual simples one may take $m=2$, by additivity of indicators
 \cite[Corollary~7.8]{NgSchauenburgHigher}.
 \end{remark}
 
-\begin{corollary}\label{cor:second-indicator}
-For a nonunit simple object $X$,
+\subsection{Bounds for simple objects}
+For a nonunit simple $X$, put
 \[
- 9W_X\leq D\bigl(3d_X+2\nu_2(X)\bigr).
+ s=\dim_\C\operatorname{Hom}(1,X^{\otimes2})=\mathbf1_{X\cong X^*},
+ \qquad a=\dim_\C\operatorname{Hom}(1,X^{\otimes3})=N_{XX}^{X^*}.
+\]
+The indicator $\nu_n(X)$ is the trace of a rotation on
+$\operatorname{Hom}(1,X^{\otimes n})$ whose $n$th power is the identity
+\cite[Definition~3.1 and Theorem~5.1]{NgSchauenburgHigher}. Hence
+$\nu_1(X)=0$, $\nu_2(X)\in\{-s,s\}$ and $|\nu_3(X)|\le a$.
+Also $a\le d_X$: the $a$ copies of $X^*$ in $X^{\otimes2}$ give
+$d_X^2\ge a\FPdim(X^*)=ad_X$.
+
+\begin{corollary}[Second and third indicators]\label{cor:second-indicator}\label{cor:third-indicator}
+For a nonunit simple $X$ and $a=N_{XX}^{X^*}$,
+\[
+\begin{aligned}
+ 9\FPdim(I(X)_{\mathrm{low}})&\le \FPdim(\mathcal C)\bigl(3d_X+2\nu_2(X)\bigr),\\
+ 36\FPdim(I(X)_{\mathrm{low}})&\le \FPdim(\mathcal C)(10d_X+8+2a).
+\end{aligned}
 \]
 In particular,
 \[
- 9W_X\leq D(3d_X+2)\quad(X\cong X^*),\qquad
- 3W_X\leq Dd_X\quad(X\not\cong X^*).
+\begin{aligned}
+ 9\FPdim(I(X)_{\mathrm{low}})&\le \FPdim(\mathcal C)(3d_X+2)&&\quad(X\cong X^*),\\
+ 3\FPdim(I(X)_{\mathrm{low}})&\le \FPdim(\mathcal C)d_X&&\quad(X\not\cong X^*).
+\end{aligned}
 \]
 \end{corollary}
 \begin{proof}
-Apply Proposition~\ref{lem:indicator-polynomials} to
-$|1+z+z^2|^2=3+2(z+z^{-1})+(z^2+z^{-2})$.
-Here $\nu_1(X)=0$, while $\nu_2(X)$ is $\pm1$ for a self-dual simple
-and zero otherwise \cite[Definition~3.1 and Theorem~5.1]{NgSchauenburgHigher}.
-\end{proof}
-
-\begin{example}\label{ex:S(2)}
-Corollary~\ref{cor:second-indicator} rules out the ring $S(2)$ of
-\cite[\S4, Theorem~4.1]{EIP}, already listed by Larson
-\cite[Theorem~1.1(6)]{Larson} as $K_2(2)$. It has basis
-$\{1,\alpha,\rho,\rho^*\}$, with
-$\alpha^2=1$, $\rho^*=\alpha\rho$, and
-$\rho^2=\alpha+2\rho+2\rho^*$.
-Put $d=2+\sqrt5$ and $D=4+8d$; its simple Frobenius--Perron
-dimensions are $1,1,d,d$. Any categorification has a pseudo-unitary
-Galois conjugate \cite[Lemma~3.1]{Schopieray}. Larson's induction
-formulas \cite[Proposition~5.2]{Larson}, with $c=2$, then give
-\[
- W_\rho=2(1+4d)+2(1+2d)=4+12d.
-\]
-Since $\rho$ is not self-dual, the corollary would imply
-\[
- 12+36d=3W_\rho\leq Dd=8+36d,
-\]
-a contradiction. Thus $S(2)$ has no complex fusion categorification.
-\end{example}
-
-\begin{corollary}\label{cor:third-indicator}
-For a nonunit simple object $X$, put
-$a=\dim_{\C}\operatorname{Hom}(1,X^{\otimes3})=N_{XX}^{X^*}$. Then
-\[
- 36W_X\leq D(10d_X+8+2a).
-\]
-\end{corollary}
-\begin{proof}
-Apply Proposition~\ref{lem:indicator-polynomials} to
+Both bounds follow from the same squared modulus:
 \[
  |(1+z)(1+z+z^2)|^2
  =10+8(z+z^{-1})+4(z^2+z^{-2})+(z^3+z^{-3}).
 \]
-Use $\nu_1(X)=0$, $\nu_2(X)\leq1$ and $|\nu_3(X)|\leq a$.
-The last bound holds because $\nu_n(X)$ is the trace of a rotation on
-$\operatorname{Hom}(1,X^{\otimes n})$ whose $n$th power is the identity
-\cite[Definition~3.1 and Theorem~5.1]{NgSchauenburgHigher}.
+Its value at one is $36$, so Proposition~\ref{lem:indicator-polynomials}
+gives
+\[
+ 36\FPdim(I(X)_{\mathrm{low}})\le \FPdim(\mathcal C)\bigl(10d_X+8\nu_2(X)+2\operatorname{Re}\nu_3(X)\bigr).
+\]
+For the first claim use $\operatorname{Re}\nu_3(X)\le a\le d_X$
+and divide by four. For the second use $\nu_2(X)\le1$ and
+$\operatorname{Re}\nu_3(X)\le a$.
 \end{proof}
 
+The next bound uses the integrality of a combination of indicators.
 \begin{corollary}[Fourth-indicator bound]\label{prop:fourth-indicator}
-For a nonunit simple object $X$, put
+For a nonunit simple $X$, with $s$ and $a$ as above,
 \[
- s=\dim_{\C}\operatorname{Hom}(1,X^{\otimes2})=\mathbf1_{X\cong X^*},
- \qquad a=\dim_{\C}\operatorname{Hom}(1,X^{\otimes3})=N_{XX}^{X^*}.
-\]
-Then
-\[
- 32W_X\leq D\left(7d_X+
+ 32\FPdim(I(X)_{\mathrm{low}})\le \FPdim(\mathcal C)\left(7d_X+
        \left\lfloor\frac{10d_X+71s+30a}{9}\right\rfloor\right).
 \]
 \end{corollary}
 \begin{proof}
 The rotation eigenvalues give $\nu_2(X)\in\Z$,
 $2\operatorname{Re}\nu_3(X)\in\Z$ and
-$\operatorname{Re}\nu_4(X)\in\Z$. Hence
+$\operatorname{Re}\nu_4(X)\in\Z$. Thus
 \[
- J:=8\nu_2(X)+4\operatorname{Re}\nu_3(X)
-                     +\operatorname{Re}\nu_4(X)\in\Z.
+ J=8\nu_2(X)+4\operatorname{Re}\nu_3(X)
+                      +\operatorname{Re}\nu_4(X)\in\Z.
 \]
-Expanding
+Apply Proposition~\ref{lem:indicator-polynomials} to
 \[
- P_+(z)=|(1+z)^2(1+z^2)|^2,\qquad
- P_-(z)=|3+z-z^3-3z^4|^2
+ |(1+z)^2(1+z^2)|^2,
+ \qquad |(1-z^2)(3+z+3z^2)|^2.
 \]
-and applying Proposition~\ref{lem:indicator-polynomials} gives
+Their Laurent expansions, using $\nu_1(X)=0$, give respectively
 \[
- 32W_X\leq D(7d_X+J),\qquad
+ 32\FPdim(I(X)_{\mathrm{low}})\le \FPdim(\mathcal C)(7d_X+J),\qquad
  \nu_2(X)+6\operatorname{Re}\nu_3(X)+9\operatorname{Re}\nu_4(X)
- \leq10d_X.
+ \le10d_X.
 \]
-Since $\nu_2(X)\leq s$ and $\operatorname{Re}\nu_3(X)\leq a$,
+Consequently
 \[
- 9J\leq10d_X+71\nu_2(X)+30\operatorname{Re}\nu_3(X)
-     \leq10d_X+71s+30a.
+ 9J\le10d_X+71\nu_2(X)+30\operatorname{Re}\nu_3(X)
+     \le10d_X+71s+30a.
 \]
-Taking the integer part proves the claim.
+Since $J$ is integral, taking the floor proves the claim.
 \end{proof}
 
-To apply these inequalities using fusion rules, suppose now that
-$K_0(\mathcal C)$ is commutative of rank $r$, with simples
-$X_0=1,X_1,\ldots,X_{r-1}$. Put $d_i=\FPdim(X_i)$,
-$d=(d_i)_{i=0}^{r-1}$ and $B=\sum_iN_iN_i^{\mathsf T}$.
-The \emph{induction matrix} has entries
-$M_{ai}=[I(X_i):Z_a]=[F(Z_a):X_i]$, where $Z_a$ ranges over the
-simple objects of the center. Let $L$ consist of the rows for the
-simple summands of $I(1)$. There are $r$ such summands, each occurring
-once, with dimensions $D/f_j$ \cite[Theorem~2.13]{OstrikRank3}.
-One row is $e_0^{\mathsf T}=(1,0,\ldots,0)$, corresponding to the
-central unit. Adjunction gives
+\subsection{The low induction matrix}
+Suppose now that $K_0(\mathcal C)$ is commutative of rank $r$, with
+simples $X_0=1,X_1,\ldots,X_{r-1}$. Put $d_i=\FPdim(X_i)$,
+$d=(d_i)_i$ and $B=\sum_iN_iN_i^{\mathsf T}$.
+The induction matrix is
+\[
+ M_{ai}=[I(X_i):Z_a]=[F(Z_a):X_i],
+\]
+with one row for each simple $Z_a\in Z(\mathcal C)$.
+Let $L$ consist of the rows corresponding to the summands of $I(1)$.
+There are $r$ of them, each with unit entry one and dimension $\FPdim(\mathcal C)/f_j$
+\cite[Theorem~2.13]{OstrikRank3}; the central unit gives the row
+$e_0^{\mathsf T}=(1,0,\ldots,0)$.
+Adjunction gives
 \[
  M^{\mathsf T}M=B,\qquad L^{\mathsf T}\mathbf1=Be_0,\qquad
- Q:=B-L^{\mathsf T}L,\qquad W_i:=(L^{\mathsf T}Ld)_i.
+ \FPdim(I(X_i)_{\mathrm{low}})=(L^{\mathsf T}Ld)_i.
 \]
-Thus $W_i=W_{X_i}$ and $Q$ is the Gram matrix of the rows outside $L$.
-Every row $v^{\mathsf T}$ of $L$, assigned to a formal codegree $f$, satisfies
+The remaining rows have Gram matrix $Q:=B-L^{\mathsf T}L$.
+
+Thus every low row $v^{\mathsf T}$ assigned to a formal codegree $f$
+satisfies
 \[
- v\in\Z_{\geq0}^r,\qquad v_0=1,\qquad d^{\mathsf T}v=D/f,
- \qquad v_i\leq\min\{B_{0i},\lfloor\sqrt{B_{ii}}\rfloor\}.
+ v\in\Z_{\ge0}^r,\qquad v_0=1,\qquad d^{\mathsf T}v=\FPdim(\mathcal C)/f,
+ \qquad v_i\le\min\{B_{0i},\lfloor\sqrt{B_{ii}}\rfloor\}.
 \]
-The bounds follow from the first column and diagonal of
-$M^{\mathsf T}M=B$. They give a finite list of possible $L$.
-For each choice, the preceding corollaries can be tested directly.
-Rows assigned to equal formal codegrees may be permuted without changing
-$L^{\mathsf T}L$, so these permutations need not be tested separately.
+The last bounds follow from the first column and diagonal of
+$M^{\mathsf T}M=B$. They give a finite list of possible $L$, on which
+the preceding corollaries can be tested. Permuting rows assigned to equal
+formal codegrees does not change $L^{\mathsf T}L$ and need not be tested
+separately.
+
+An invertible involution can determine two of the remaining rows and
+give one further inequality.
+\begin{proposition}\label{prop:low-test}
+If $g\ne1$ is an invertible involution with
+$Q_{gg}=2$ and $\FPdim(I(g)_{\mathrm{low}})=\FPdim(\mathcal C)/2-1>0$, then
+\[
+ 2\FPdim(I(X_i)_{\mathrm{low}})+\FPdim(\mathcal C)Q_{gi}\le \FPdim(\mathcal C)(d_i+1)\qquad(i\ne0,g).
+\]
+\end{proposition}
+\begin{proof}
+The condition $Q_{gg}=2$ leaves exactly two simple summands of $I(g)$
+outside the low part, both with multiplicity one. The second twist trace
+is $\FPdim(\mathcal C)\nu_2(g)$ and $|\nu_2(g)|=1$. Equality in the triangle inequality
+therefore forces $\theta_A^2=\nu_2(g)$ on every summand of $I(g)$.
+Since $I(g)_{\mathrm{low}}\ne0$, a twist-one summand occurs; hence $\nu_2(g)=1$ and
+all twists are $\pm1$.
+
+The first twist trace is zero, so each sign has total dimension $\FPdim(\mathcal C)/2$.
+The two summands outside the low part consequently have dimensions
+$1$ at twist $1$ and $\FPdim(\mathcal C)/2$ at twist $-1$.
+The former restricts to $g$. Thus the latter has induction row
+$(Q_{gi}-\delta_{gi})_i$.
+For $i\ne0,g$, the dimension at twists $\pm1$ in $I(X_i)$ is at least
+$\FPdim(I(X_i)_{\mathrm{low}})+(\FPdim(\mathcal C)/2)Q_{gi}$. Apply the weighted twist identity to
+$1+\operatorname{Re}(z^2)$, which is nonnegative and equals two at
+both signs, to obtain
+\begin{align*}
+ 2\FPdim(I(X_i)_{\mathrm{low}})+\FPdim(\mathcal C)Q_{gi}
+ &\le \FPdim(\mathcal C)(d_i+\nu_2(X_i))\\
+ &\le \FPdim(\mathcal C)(d_i+1).\qedhere
+\end{align*}
+\end{proof}
+
+The following examples illustrate the second- and fourth-indicator
+tests.
+\begin{example}\label{ex:S(2)}
+Corollary~\ref{cor:second-indicator} excludes the ring $S(2)$ of
+\cite[\S4, Theorem~4.1]{EIP}, listed by Larson
+\cite[Theorem~1.1(6)]{Larson} as $K_2(2)$.
+Its basis is $\{1,\alpha,\rho,\rho^*\}$, with
+\[
+ \alpha^2=1,\qquad \rho^*=\alpha\rho,\qquad
+ \rho^2=\alpha+2\rho+2\rho^*.
+\]
+Put $d=2+\sqrt5$ and $\FPdim(\mathcal C)=4+8d$. The simple dimensions are $1,1,d,d$,
+so any categorification has a pseudo-unitary Galois conjugate
+\cite[Lemma~3.1]{Schopieray}.
+Larson's induction formulas \cite[Proposition~5.2]{Larson}, with $c=2$,
+give
+\[
+ \FPdim(I(\rho)_{\mathrm{low}})=2(1+4d)+2(1+2d)=4+12d.
+\]
+As $\rho$ is not self-dual, the corollary would give
+\[
+ 12+36d=3\FPdim(I(\rho)_{\mathrm{low}})\le \FPdim(\mathcal C)d=8+36d,
+\]
+a contradiction. Thus $S(2)$ has no complex fusion categorification.
+\end{example}
 
 \begin{example}\label{ex:R2}
-Corollary~\ref{prop:fourth-indicator} rules out the self-dual fusion ring
+Corollary~\ref{prop:fourth-indicator} excludes the self-dual fusion ring
 $R_2$ with basis $\{1,X,Y,Z\}$ and products
 \[
 \begin{array}{lll}
@@ -571,449 +1042,284 @@ $R_2$ with basis $\{1,X,Y,Z\}$ and products
  Y^2=1+2X+2Y+2Z,&YZ=2X+2Y+3Z,&Z^2=1+2X+3Y+3Z.
 \end{array}
 \]
-Direct multiplication checks the fusion-ring axioms. Put
-$\delta=3+\sqrt{10}$, $\delta'=3-\sqrt{10}$ and $D=6+18\delta$.
-The four characters are
+Direct calculation verifies the fusion-ring axioms and gives the
+dimension vector $(1,\delta-1,\delta,\delta+1)$ and formal codegrees
 \[
- (1,\delta-1,\delta,\delta+1),\quad
- (1,\delta'-1,\delta',\delta'+1),\quad
- (1,0,1,-1),\quad(1,1,-1,0).
+ \FPdim(\mathcal C)=6+18\delta,\qquad 6+18\delta',\qquad 3,\qquad3,
+ \qquad \delta=3+\sqrt{10},\quad\delta'=3-\sqrt{10}.
 \]
-The first is the Frobenius--Perron character. Any pivotal structure is
-spherical, since the simples are self-dual. The rational characters
-vanish on a simple, so Lemma~\ref{lem:galois-reduction} reduces any
-pivotal categorification to a pseudo-unitary one.
-Its formal codegrees are $D,6+18\delta',3,3$.
-The nonunit summands of $I(1)$ therefore have dimensions
-$1+6\delta,2+6\delta,2+6\delta$, and the preceding row conditions give
+Since $\FPdim(\mathcal C)>14$, Theorem~\ref{thm:sphericality} supplies a pseudo-unitary
+Galois conjugate of any categorification.
+The three nonunit low summands have dimensions
+$1+6\delta,2+6\delta,2+6\delta$.
+Write $r$ for the multiplicity of $X$ in the first row. Its dimension
+forces that row to be $(1,r,6-2r,r)$, so $r\le3$.
+The total multiplicity of $X$ in the low rows is
+$B_{0X}=1+2+2=5$. Therefore
 \[
- (1,r,6-2r,r),\qquad (1,p,5-2p,p+1),\qquad (1,q,5-2q,q+1).
+ \FPdim(I(X)_{\mathrm{low}})=r(1+6\delta)+(5-r)(2+6\delta)
+     =10-r+30\delta\ge7+30\delta.
 \]
-Since $L^{\mathsf T}\mathbf1=Be_0$, we have $r+p+q=5$;
-nonnegativity gives $r\leq3$. Hence
-\[
- W_X=r(1+6\delta)+(p+q)(2+6\delta)
-     =10-r+30\delta\geq7+30\delta.
-\]
-But $X^2=1+X+Y+2Z$ gives $d_X=\delta-1$ and $s=a=1$ in
-Corollary~\ref{prop:fourth-indicator}. Since $6<\delta<31/5$,
+Here $s=a=1$ and $d_X=\delta-1$.
+Since $6<\delta<31/5$, the floor in
+Corollary~\ref{prop:fourth-indicator} is
 $\lfloor(10\delta+91)/9\rfloor=16$. The corollary would give
 \[
- 224+960\delta\leq32W_X
- \leq D\bigl(7(\delta-1)+16\bigr)=180+960\delta,
+ 224+960\delta\le32\FPdim(I(X)_{\mathrm{low}})
+ \le \FPdim(\mathcal C)\bigl(7(\delta-1)+16\bigr)=180+960\delta,
 \]
-where $\delta^2=6\delta+1$. This is a contradiction.
+using $\delta^2=6\delta+1$, a contradiction.
 \end{example}
 
-One additional inequality is useful when a simple object is an invertible
-involution.
-\begin{proposition}\label{prop:low-test}
-If $g\ne1$ is an invertible involution satisfying
-$Q_{gg}=2$, $D/2-W_g=1$ and $W_g>0$, then
-\[
- 2W_i+DQ_{gi}\leq D(d_i+1)\qquad(i\ne0,g).
-\]
-\end{proposition}
-\begin{proof}
-Since $Q_{gg}=2$, exactly two simple summands of $I(g)$ lie outside
-its low part, each with multiplicity one. The sum of all summand
-dimensions is $D$, while the second twist trace is $D\nu_2(g)$.
-Here $|\nu_2(g)|=1$, so equality in the triangle inequality forces
-$\theta_A^2=\nu_2(g)$ for each summand $A$ of $I(g)$.
-As $W_g>0$, one such twist is one. Thus $\nu_2(g)=1$ and all twists
-are $\pm1$.
-
-The first twist trace is zero, so the dimensions at each of the two
-twists sum to $D/2$. Outside the low part, the dimensions are therefore
-$D/2-W_g=1$ at twist $1$ and $D/2$ at twist $-1$.
-The dimension-one summand restricts to $g$; the other has induction row
-$(Q_{gi}-\delta_{gi})_i$.
-For $i\ne0,g$, these summands and the low part consequently contribute
-at least $W_i+(D/2)Q_{gi}$ to the dimension at twists $\pm1$ in $I(X_i)$.
-The polynomial $1+\operatorname{Re}(z^2)$ is nonnegative on the circle
-and equals two at both $1$ and $-1$. The identity in the proof of
-Proposition~\ref{lem:indicator-polynomials} therefore gives
-\[
- 2W_i+DQ_{gi}\leq D(d_i+\nu_2(X_i))\leq D(d_i+1).
-\]
-\end{proof}
-
-\begin{samepage}
+\subsection{Global moment bounds}
+The same local estimates bound the reciprocal moments of the formal
+codegrees. These are the two inputs needed in Section~\ref{sec:uniform}.
 \begin{lemma}\label{lem:short-moments}
-Suppose $K_0(\mathcal C)$ is commutative of rank $r\geq2$, and put
+Suppose $K_0(\mathcal C)$ is commutative of rank $r\ge2$, and put
 \[
  S=\sum_{i>0}d_i,\qquad A=\sum_{i>0}d_iN_{ii}^{i^*},\qquad
  w=\sum_{j=0}^{r-1}f_j^{-2}.
 \]
 Then
 \begin{equation}\label{eq:short-second-moment}
- 9(D^2w-D)\leq D\bigl(3(D-1)+2S\bigr),
+ 9(\FPdim(\mathcal C)^2w-\FPdim(\mathcal C))\le \FPdim(\mathcal C)\bigl(3(\FPdim(\mathcal C)-1)+2S\bigr),
 \end{equation}
 \[
- 36(D^2w-D)\leq D\bigl(10(D-1)+8S+2A\bigr).
+ 36(\FPdim(\mathcal C)^2w-\FPdim(\mathcal C))\le \FPdim(\mathcal C)\bigl(10(\FPdim(\mathcal C)-1)+8S+2A\bigr).
 \]
 In particular, if $r=4$, then
 \begin{equation}\label{eq:short-diagonal-lower}
- A\geq D-25-4S+\frac{24}{D}.
+ A\ge \FPdim(\mathcal C)-25-4S+\frac{24}{\FPdim(\mathcal C)}.
 \end{equation}
 \end{lemma}
-\end{samepage}
 \begin{proof}
-Each low row has unit entry one and dimension $D/f_j$. Hence
+The low dimensions are $Ld=(\FPdim(\mathcal C)/f_j)_j$, and $I(1)_{\mathrm{low}}=I(1)$ has dimension $\FPdim(\mathcal C)$. Hence
 \[
- \sum_{i>0}d_iW_i
- =\sum_j\frac D{f_j}\left(\frac D{f_j}-1\right)=D^2w-D,
+ \sum_{i>0}d_i\FPdim(I(X_i)_{\mathrm{low}})=\|Ld\|^2-\FPdim(\mathcal C)=\FPdim(\mathcal C)^2w-\FPdim(\mathcal C).
 \]
-using $\sum_jf_j^{-1}=1$. Multiply the inequalities of
-Corollaries~\ref{cor:second-indicator} and~\ref{cor:third-indicator}
-by $d_i$ and sum, using $\nu_2(X_i)\leq1$, to obtain the first two claims.
-The second gives $A+4S\geq18Dw-5D-13$.
-Since $f_0=D$, Cauchy--Schwarz gives
+Multiply the cubic bound in Corollary~\ref{cor:third-indicator} by $d_i$ and sum over
+$i>0$ to obtain the second inequality. Since $N_{ii}^{i^*}\le d_i$,
+we have $A\le \FPdim(\mathcal C)-1$, and the first inequality follows by division
+by four.
+
+Rearranging the second inequality gives
+$A+4S\ge18\FPdim(\mathcal C)w-5\FPdim(\mathcal C)-13$.
+As $f_0=\FPdim(\mathcal C)$ and $\sum_jf_j^{-1}=1$, Cauchy--Schwarz gives
 \[
- w\geq\frac1{D^2}+\frac1{r-1}\left(1-\frac1D\right)^2.
+ w\ge\frac1{\FPdim(\mathcal C)^2}+\frac1{r-1}\left(1-\frac1{\FPdim(\mathcal C)}\right)^2.
 \]
-For $r=4$, substitution gives the last inequality.
+Substituting $r=4$ proves the last claim.
 \end{proof}
 
 \section{A uniform dimension bound}\label{sec:uniform}
-All fusion categories in this section are over $\C$ and have rank four,
-unless another rank is stated explicitly. The estimates of
-Section~\ref{sec:central} yield a bound independent of
-any census. This bound makes the subsequent classification a finite
-problem; the sharper bounds in Remark~\ref{rem:sharp} follow only
-after that classification.
+The indicator estimates give a dimension bound before any fusion rings
+are enumerated.
 \begin{theorem}\label{thm:uniform}
-Every rank-four fusion ring $R$ admitting a pivotal categorification satisfies
+Every categorifiable fusion ring $R$ of rank four satisfies
 \[
  \FPdim(R)<3600,\qquad \mu(R)\leq59.
 \]
 \end{theorem}
-\subsection{Reduction to the self-dual pseudo-unitary case}\label{sec:pivotal-reduction}
-
-\begin{lemma}\label{lem:exceptional}
-Let $\mathcal C$ be a self-dual pivotal fusion category of rank four. Either it has a pseudo-unitary Galois conjugate, or $\FPdim(\mathcal C)<576$.
-\end{lemma}
-\begin{proof}
-Write $R=K_0(\mathcal C)$ and $D=\FPdim(\mathcal C)$.
-Self-duality makes the pivotal structure spherical. If $D$ is rational,
-it is an integer and the fusion category is pseudo-unitary by \cite[Proposition~8.24]{ENO}. For the rest of the proof, assume that no Galois conjugate is pseudo-unitary. Then $D$ is irrational, and the spherical dimension character is outside the Frobenius--Perron orbit.
-
-The field generated by spherical dimensions contains every formal codegree, including $D$, by \cite[Corollary~2.15]{OstrikRank3}. Here the \emph{Frobenius--Perron field} means
-$K=\Q(\FPdim(X):X\in\mathcal O(\mathcal C))$, the field of
-values of the Frobenius--Perron character; it need not equal $\Q(D)$
-a priori. Its degree is the size of that character orbit, hence lies
-between two and four. Degree four leaves no other character orbit, and in degree three the other orbit is rational, so neither case is possible. If $[K:\Q]=2$, then $\Q(D)=K$ because $D$ is irrational.
-The other character field contains $K$, and only two dimensions remain
-in $R\otimes\Q$; it must therefore be another copy of $K$. Thus
-\begin{equation}\label{eq:repeated-quadratic}
- R\otimes\Q\cong K\times K
-\end{equation}
-for a real quadratic field $K$, and the spherical dimension character belongs to the other factor.
-
-Denote the four formal codegrees by $D,D',H,H'$, with primes indicating conjugation in $K$. We allow $H=H'$ and list one formal codegree for each character. After Galois conjugation, arrange that the spherical global dimension is $H\geq H'$. Each formal codegree is positive and greater than one.
-By \cite[Propositions~8.21 and~8.22]{ENO}, $H\leq D$ and
-$H/D$ is an algebraic integer. Equality would make the fusion
-category pseudo-unitary, so $H<D$ in the exceptional case. Put
+By Theorem~\ref{thm:sphericality}, a rank-four category either has the
+Fibonacci product ring, of dimension $(15+5\sqrt5)/2<14$, or has a
+pseudo-unitary Galois conjugate with the same fusion ring. In the latter
+case, a non-self-dual simple gives dimension at most
+$24+12\sqrt3<45$ by Larson's candidate classification
+\cite[Theorem~1.1]{Larson}.
+It therefore remains to rule out a self-dual pseudo-unitary category with
 \[
- n=DD',\qquad k=\frac{HH'}{DD'}\in\Z_{\geq1},\qquad
- p=\frac1D+\frac1{D'},\qquad
- w=\frac1{D^2}+\frac1{(D')^2}+\frac1{H^2}+\frac1{(H')^2}.
+ \FPdim(\mathcal C)\geq3600,\qquad t=\sqrt{\FPdim(\mathcal C)}\geq60.
 \]
-Here $k$ is the field norm of $H/D$, including when that element is rational. Since $D'>1$ and $H\geq H'$, we have
-\begin{equation}\label{eq:exceptional-size}
- n>D,\qquad H\geq\sqrt{kn}>\sqrt{kD}.
-\end{equation}
-Equation \eqref{eq:orthogonality} gives $D^{-1}+(D')^{-1}+H^{-1}+(H')^{-1}=1$, and so
-\begin{equation}\label{eq:exceptional-w}
- w-\frac12=2\left(p-\frac12\right)^2-\frac{2(1+1/k)}n.
-\end{equation}
-
-Ostrik's spherical inequality \eqref{eq:spherical-mass},
-applied with global dimension $H$, gives
-\[
- w\leq\frac12+\frac1{2H}.
-\]
-
-Set $r=D/H>1$. By \eqref{eq:exceptional-size}, $r<\sqrt{D/k}\leq\sqrt D$. Moreover, $kr>2$. This is immediate when $k\geq2$. Both $H/D$ and its conjugate $H'/D'$ are positive. When $k=1$,
-$H/D$ is therefore a totally positive algebraic-integer unit of norm one. Thus $r$ is also such a unit, with conjugate $r^{-1}$; the integer $r+r^{-1}>2$ is at least three, and $r\geq(3+\sqrt5)/2>2$.
-
-Since $H'=krD'$, the same identity gives
-\[
- 1=\frac{1+r}{D}+\frac{1+1/(kr)}{D'},\qquad
- p=\frac{kr}{kr+1}-\frac{kr^2-1}{(kr+1)D}
- >\frac23-\frac rD>\frac23-\frac1{\sqrt D}.
-\]
-If $D\geq576$, then $p>5/8$ and $H>24$. Equation~\eqref{eq:exceptional-w} consequently gives
-\[
- w-\frac12>\frac1{32}-\frac4D
- \geq\frac7{288}>\frac1{48}>\frac1{2H},
-\]
-contradicting \eqref{eq:spherical-mass}. Thus $D<576$, as required.
-\end{proof}
-
-\begin{lemma}\label{lem:nonselfdual}
-A pivotal fusion category of rank four with a non-self-dual simple has Frobenius--Perron dimension less than $45$.
-\end{lemma}
-\begin{proof}
-A pointed fusion category has Frobenius--Perron dimension four, so assume
-that the fusion category is not pointed. Write the basis as $1,X,Y,Z$, where $X^*=Z$ and $Y^*=Y$.
-
-By Lemma~\ref{lem:spherical}, we may choose a spherical structure.
-
-There are exactly two real-valued characters of this fusion ring. Indeed, by the adjoint relation $N_{U^*}=N_U^{\mathsf T}$ and simultaneous unitary diagonalization, $\chi(U^*)=\overline{\chi(U)}$ for every basis element $U$. Extend basis duality $\C$-linearly. This involution has trace two on the distinguished basis; on the primitive idempotents it is a permutation, so exactly two characters are fixed, precisely the real-valued ones. If the Frobenius--Perron character is irrational, its Galois orbit has at least two members, all fixed by duality because
-$\FPdim(U)=\FPdim(U^*)$, and hence consists of these two characters. The spherical dimension character is real-valued, so it belongs to that orbit. Lemma~\ref{lem:galois-reduction} gives a pseudo-unitary Galois conjugate. If the Frobenius--Perron character is rational, the global Frobenius--Perron dimension is an integer and pseudo-unitarity follows directly from \cite[Proposition~8.24]{ENO}.
-
-Larson's candidate classification \cite[Theorem~1.1]{Larson} bounds
-the global Frobenius--Perron dimension of a non-self-dual pseudo-unitary
-fusion category of rank four by $24+12\sqrt3<45$.
-The Galois conjugate has the same fusion ring, so the same bound holds
-for $\mathcal C$.
-\end{proof}
-
-\subsection{Concentration in the self-dual case}\label{sec:concentration}
-Let $\mathcal C$ be a self-dual pseudo-unitary fusion category of rank four,
-with simples $1,X_1,X_2,X_3$. Put
+We work under these assumptions throughout the section. Set
+$R=K_0(\mathcal C)$, write the nonunit simples as $X_1,X_2,X_3$, and put
 \[
  d_i=\FPdim(X_i),\quad a_i=N_{ii}^{i},\quad
- S=\sum_{i=1}^3d_i,\quad A=\sum_{i=1}^3d_i a_i,\quad
- w=\sum_{j=0}^3f_j^{-2}.
+ S=\sum_{i=1}^3d_i,\quad A=\sum_{i=1}^3d_i a_i.
 \]
-Its fusion ring is commutative. Index the characters so that
-$\chi_0=\FPdim$ and $f_0=\FPdim(\mathcal C)$.
-Character orthogonality gives
+Index the characters by $\chi_0=\FPdim$, with codegrees
+$f_0=\FPdim(\mathcal C),f_1,f_2,f_3$, and write $w=\sum_{j=0}^3f_j^{-2}$.
+The characters are real-valued, and the coefficient of the unit in $X_i^3$ gives
 \begin{equation}\label{eq:short-character-identities}
- a_i=\sum_{j=0}^3\frac{\chi_j(X_i)^3}{f_j},
+ a_i=\sum_{j=0}^3\frac{\chi_j(X_i)^3}{f_j}.
 \end{equation}
-by taking the coefficient of $1$ in $X_i^3$.
 
+\subsection{Concentration at one simple}\label{sec:concentration}
 \begin{lemma}\label{lem:short-concentration}
-Suppose that $\FPdim(\mathcal C)\geq3600$. Put
-$M=\max_i d_i^2$ and $E=\FPdim(\mathcal C)-M$. Then
+There is a unique simple $X$ of largest dimension $x$. Put $E=\FPdim(\mathcal C)-x^2$.
+Then
 \begin{gather}
  2<f_j<4\quad(1\leq j\leq3),\qquad f_1f_2f_3<36,
        \label{eq:short-codegrees}\\
- E<\frac72\sqrt{\FPdim(\mathcal C)}.
-       \label{eq:short-dominance}
+ E<\frac72t.\label{eq:short-dominance}
 \end{gather}
-There is a unique simple object $X$ of maximum dimension. Its fusion
-matrix is singular, and
+The fusion matrix $N_X$ is singular, and
 \begin{equation}\label{eq:short-small-eigenvalues}
- |\chi_j(X)|^2<\frac{14}{\sqrt{\FPdim(\mathcal C)}}
- \leq\frac7{30}<\frac14
+ |\chi_j(X)|^2<\frac{14}{t}\leq\frac7{30}<\frac14
  \qquad(1\leq j\leq3).
 \end{equation}
 \end{lemma}
-
 \begin{proof}
-Put $D=\FPdim(\mathcal C)$, $t=\sqrt D\geq60$, $q_j=f_j^{-1}$,
-$m=(1-D^{-1})/3$, and $V=\sum_{j=1}^3(q_j-m)^2$.
-Substitution of $w=D^{-2}+3m^2+V$ into
-\eqref{eq:short-second-moment} gives
+\emph{The codegrees.}
+Put $q_j=f_j^{-1}$, $m=(1-\FPdim(\mathcal C)^{-1})/3$ and
+$V=\sum_{j=1}^3(q_j-m)^2$.
+Substitute $w=\sum_{j=0}^3f_j^{-2}=\FPdim(\mathcal C)^{-2}+3m^2+V$ into
+\eqref{eq:short-second-moment}. Since $S<\sqrt3t<7t/4$,
 \[
- V\leq\frac4{3D}+\frac{2S}{9D}-\frac4{3D^2}
- <\frac4{3t^2}+\frac7{18t}\leq\frac{37}{5400}<\frac1{144},
+ V\leq\frac4{3\FPdim(\mathcal C)}+\frac{2S}{9\FPdim(\mathcal C)}-\frac4{3\FPdim(\mathcal C)^2}
+ <\frac4{3t^2}+\frac7{18t}
+ \leq\frac{37}{5400}<\frac1{144}.
 \]
-where $S<\sqrt3t<7t/4$.
-Three real numbers of sum zero each have square at most two thirds of
-their squared norm. Therefore
+The three deviations sum to zero, so
+$|q_j-m|^2\leq2V/3<1/196$.
+Together with $m\geq1/3-1/10800$, this gives $1/4<q_j<1/2$.
+Writing $q_j=1/4+r_j$ with $r_j>0$ then gives
 \[
- |q_j-m|\leq\sqrt{2V/3}<\frac1{14},\qquad
- \frac14<\frac{11}{42}-\frac1{3D}<q_j
- <\frac{17}{42}<\frac12.
+ q_1q_2q_3\geq\frac1{64}+\frac{r_1+r_2+r_3}{16}
+ =\frac1{32}-\frac1{16\FPdim(\mathcal C)}>\frac1{36}.
 \]
-This proves $2<f_j<4$. Writing $q_j=1/4+r_j$ with $r_j>0$ gives
-\[
- q_1q_2q_3
- \geq\frac1{64}+\frac{r_1+r_2+r_3}{16}
- =\frac1{32}-\frac1{16D}>\frac1{36},
-\]
-and hence the product bound.
+This proves \eqref{eq:short-codegrees}.
 
-Relabel so that $d_3^2=M$. Since $f_j<4$, every non-Frobenius--Perron
-character value on a nonunit simple has absolute value less than $2$.
-Equations~\eqref{eq:orthogonality} and \eqref{eq:short-character-identities} imply
+\emph{Concentration.}
+Relabel so that $x=d_3=\max_i d_i$, and put $E=\FPdim(\mathcal C)-x^2$.
+The non-Perron character values have absolute value less than two.
+Thus \eqref{eq:short-character-identities} and orthogonality give
 \begin{equation}\label{eq:short-spectral-upper}
- A\leq\frac{\sum_i d_i^4}{D}
-    +2\sum_i d_i\left(1-\frac{d_i^2}{D}\right).
+ A+4S\leq\frac{\sum_i d_i^4}{\FPdim(\mathcal C)}
+       +\sum_i d_i\left(6-\frac{2d_i^2}{\FPdim(\mathcal C)}\right).
 \end{equation}
-Initially, $\sum_i d_i^4/D\leq M$ and
-\eqref{eq:short-diagonal-lower} give
-\begin{equation}\label{eq:short-coarse-dominance}
- E\leq25+6S<25+12t<13t.
-\end{equation}
-The coarse bound confines $E$ to an interval on which the following
-comparison is effective; it is not yet the bound needed for the
-determinant argument. For a sharper estimate, use
+The largest simple contributes at most $4t$ to the last sum, because
 \[
- S\leq t+\sqrt{2E},\qquad
- \sum_i d_i^4\leq(D-E)^2+(E-1)^2,
+ 4t-6x+\frac{2x^3}{t^2}
+   =\frac{2(t-x)^2(2t+x)}{t^2}\geq0.
 \]
-and
-\[
- \sum_i d_i\left(1-\frac{d_i^2}{D}\right)
- \leq\frac{E}{t}+\sqrt{2E}.
-\]
-Here the largest dimension contributes $d_3E/D\leq E/t$, and the
-other two contribute at most $d_1+d_2\leq\sqrt{2E}$.
-Combining these estimates with \eqref{eq:short-diagonal-lower} and
-\eqref{eq:short-spectral-upper} gives $g(E)\leq-(2E+23)/t^2<0$, and in particular
+The other two contribute at most $6\sqrt{2E}$. Moreover,
+$\sum_i d_i^4\leq(\FPdim(\mathcal C)-E)^2+(E-1)^2$.
+Combining \eqref{eq:short-spectral-upper} with
+\eqref{eq:short-diagonal-lower} therefore gives
 \begin{equation}\label{eq:short-g}
- g(E):=2E-\frac{2E^2}{t^2}-\frac{2E}{t}
-              -6\sqrt{2E}-4t-25\leq0.
+ g(E):=2E-\frac{2E^2}{t^2}-6\sqrt{2E}-4t-25
+ \leq-\frac{2E+23}{t^2}<0.
 \end{equation}
-Suppose $E\geq E_0:=7t/2$. On $[E_0,13t]$,
+Since $x^2$ is the largest of three nonunit squared dimensions,
+\begin{equation}\label{eq:short-coarse-dominance}
+ E\leq\frac{2\FPdim(\mathcal C)+1}{3}<\frac{3\FPdim(\mathcal C)}{4}.
+\end{equation}
+The function
 \[
- g'(E)=2-\frac{4E}{t^2}-\frac2t-\frac{3\sqrt2}{\sqrt E}
- >2-\frac{54}{t}-\frac6{\sqrt{7t}}>0.
+ h(u)=\frac{g(u)}u
+ =2-\frac{2u}{t^2}-6\sqrt2\,u^{-1/2}-(4t+25)u^{-1}
 \]
-But
+is concave on $(0,\infty)$. Its values at $7t/2$ and $3t^2/4$ are
+positive: the arithmetic--geometric mean inequality gives
+$6\sqrt{7t}\leq t+63$, hence
 \[
- (3t-57)^2-252t=9\bigl((t-60)(t-6)+1\bigr)>0,
+ g(7t/2)=3t-\frac{99}{2}-6\sqrt{7t}
+ \geq2t-\frac{225}{2}\geq\frac{15}{2}>0,
 \]
-so
+while $\sqrt{8/3}<5/3$ gives
 \[
- g(E_0)=3t-\frac{113}{2}-6\sqrt{7t}>\frac12.
+ h(3t^2/4)>
+ \frac12-\frac{46}{3t}-\frac{100}{3t^2}
+ \geq\frac{127}{540}>0.
 \]
-This contradicts \eqref{eq:short-g} and proves
-\eqref{eq:short-dominance}. In particular $E<D/2$, so $M>D/2$ and
+Concavity and \eqref{eq:short-coarse-dominance} would make $h(E)>0$
+if $E\geq7t/2$, contradicting \eqref{eq:short-g}.
+Thus \eqref{eq:short-dominance} holds. In particular $x^2>\FPdim(\mathcal C)/2$, so
 the largest simple is unique.
 
-Write $X=X_3$ and let $N_X$ be its fusion matrix. Put
-$y_j=\chi_j(X_3)^2/f_j$ for $1\leq j\leq3$.
-Orthogonality gives $y_1+y_2+y_3=E/D$. The arithmetic--geometric mean
-inequality now shows
-\begin{align*}
- |\det N_X|^2
- &=M(f_1f_2f_3)y_1y_2y_3\\
- &<36D\left(\frac{E}{3D}\right)^3
- <\frac{343}{6\sqrt D}\leq\frac{343}{360}<1.
-\end{align*}
-Thus $\det N_X=0$, since it is an integer. Finally,
-$\chi_j(X_3)^2/f_j\leq E/D$ and $f_j<4$ imply
+\emph{Singularity.}
+Put $y_j=\chi_j(X)^2/f_j$ for $1\leq j\leq3$.
+Orthogonality gives $\sum_jy_j=E/\FPdim(\mathcal C)$, so
+\[
+ |\det N_X|^2=x^2(f_1f_2f_3)y_1y_2y_3
+ <36\FPdim(\mathcal C)\left(\frac{E}{3\FPdim(\mathcal C)}\right)^3
+ <\frac{343}{6t}\leq\frac{343}{360}<1.
+\]
+The determinant is an integer and hence vanishes.
+Finally, $\chi_j(X)^2\leq f_jE/\FPdim(\mathcal C)<14/t$, proving
 \eqref{eq:short-small-eigenvalues}.
 \end{proof}
 
-\subsection{The self-dual pseudo-unitary bound}\label{sec:pu}
-
-\begin{proposition}\label{prop:pu}
-If a pseudo-unitary fusion category has rank four and all its simple objects are self-dual, then its Frobenius--Perron dimension is less than $3600$.
-\end{proposition}
-\begin{proof}
-Put $R=K_0(\mathcal C)$ and $D=\FPdim(\mathcal C)$, and suppose
-$D\geq3600$.
-Set $t=\sqrt D$, and let $X$ be the largest simple supplied by Lemma~\ref{lem:short-concentration}. Write the basis as $1,X,Y,Z$, with dimensions $1,x,y,z$, and put
-\[
- K=\Q(x,y,z),\qquad r=[K:\Q],\qquad E=D-x^2.
-\]
-
-\smallskip\noindent
-\emph{The rank of $N_X$ is $r$.}
-The rational semisimple commutative algebra $R\otimes\Q$ is a product of number fields. Its character orbits are the embeddings of those fields, and the Frobenius--Perron orbit corresponds to $K$. If a character $\chi$ lies outside this orbit, each embedding of
-$\Q(\chi(X))$ extends to its character field. Thus all conjugates of
-$\chi(X)$ occur in the same non-Frobenius--Perron character orbit and
-have absolute value less than one by \eqref{eq:short-small-eigenvalues}.
-The norm of a nonzero algebraic integer has absolute value at least one,
-so $\chi(X)=0$. On the Frobenius--Perron orbit the values are embeddings of the nonzero element $x\in K$, and are nonzero. Simultaneous diagonalization identifies these
-character values, with their multiplicities, with the eigenvalues of
-$N_X$. There are exactly $r$ embeddings in the Frobenius--Perron orbit,
-so exactly $r$ eigenvalues are nonzero. Hence
+\subsection{The largest fusion matrix}\label{sec:pu}
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Let $X$ be as in Lemma~\ref{lem:short-concentration}, and write the
+basis as $1,X,Y,Z$, with dimensions $1,x,y,z$.
+Put $R=K_0(\mathcal C)$, $K=\Q(x,y,z)$ and $r=[K:\Q]$.
+The character orbits correspond to the field factors of $R\otimes\Q$.
+Outside the Frobenius--Perron orbit, every conjugate of $\chi(X)$ has
+absolute value less than one by \eqref{eq:short-small-eigenvalues}.
+The norm of a nonzero algebraic integer cannot have absolute value
+less than one; hence these character values vanish. On the
+Frobenius--Perron orbit they are the $r$ embeddings of $x\ne0$.
+Consequently
 \begin{equation}\label{eq:rank-degree}
- \operatorname{rank} N_X=r.
+ \operatorname{rank}N_X=r.
 \end{equation}
-The principal block of $N_X$ on $1,X$ is
-$\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)$, so its rank is at least two. Its determinant vanishes by Lemma~\ref{lem:short-concentration}. Thus $r=2$ or $3$.
+The symmetric matrix $N_X$ is singular, and its principal block on
+$1,X$ is $\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)$.
+Thus $r=2$ or $3$, and $N_X$ has a negative eigenvalue.
 
-\smallskip\noindent
-\emph{Rank two is impossible.}
-Write
-\[
- N_X=\begin{pmatrix}
- 0&1&0&0\\
- 1&a&b&c\\
- 0&b&e&h\\
- 0&c&h&k
- \end{pmatrix}.
-\]
-The upper left block is invertible and its Schur complement is exactly the lower right block. The Schur-complement rank formula \cite[\S0.8.5(b)]{HornJohnson}
-therefore gives $e=h=k=0$. Consequently $XY=bX$ and $XZ=cX$, so $y=b$ and $z=c$ are positive integers. The second character in the Frobenius--Perron orbit has formal codegree
-\[
- 1+(x')^2+b^2+c^2<4.
-\]
-It follows that $b=c=1$. Thus $Y$ and $Z$ are distinct self-dual invertible objects
-\cite[Corollary~3.3.10]{EGNO}. Their product is a fourth invertible basis element, necessarily $X$: it cannot be $1,Y$, or $Z$ by cancellation. This gives $D=4$, a contradiction.
+\emph{The quadratic case.}
+If $r=2$, every $3\times3$ minor vanishes. For $i,j\in\{Y,Z\}$,
+the minor with rows $1,X,i$ and columns $1,X,j$ is $-N_{Xi}^{j}$.
+Thus $XY=bX$ and $XZ=cX$, so $y=b$ and $z=c$ are positive integers.
+The other Frobenius--Perron character has codegree
+$1+(x')^2+b^2+c^2<4$, forcing $b=c=1$.
+Hence $Y,Z$ are distinct invertible involutions. Together with their
+product they exhaust the nonunit simples, giving $\FPdim(\mathcal C)=4$, a contradiction.
 
-\smallskip\noindent
-\emph{Rank three is impossible.}
-Now $R\otimes\Q\cong\Q\times K$ with $[K:\Q]=3$. The remaining character $\rho$ is integer-valued and has formal codegree strictly between two and four, hence equal to three. Since $\rho(X)=0$, its values on $Y,Z$ are each $\pm1$. Orthogonality with the positive character excludes equal signs. Relabeling gives
+\emph{The cubic case.}
+Now the remaining character $\rho$ is rational, hence integer-valued.
+Its codegree lies strictly between two and four, so it equals three.
+Since $\rho(X)=0$, orthogonality allows us to label $Y,Z$ so that
 \begin{equation}\label{eq:cubic-rational}
  \rho=(1,0,1,-1),\qquad z=y+1.
 \end{equation}
 Applying $\rho$ to products and using Frobenius reciprocity gives
-nonnegative integers $b,c,s$ such that
-\begin{align}
- XY&=bX+cY+cZ, &Y^2&=1+cX+sY+sZ,\label{eq:cubic-products}\\
- YZ&=cX+sY+(s+1)Z.\notag
-\end{align}
-The trace of $N_Y$ is $b+2s+1$. Subtracting $\rho(Y)=1$ gives
-\begin{equation}\label{eq:cubic-trace}
- \Tr_{K/\Q}(y)=b+2s.
+$b,c,s\in\Z_{\geq0}$ with
+\begin{equation}\label{eq:cubic-products}
+ XY=bX+c(Y+Z),\qquad Y^2=1+cX+s(Y+Z).
 \end{equation}
+Here $E=1+y^2+(y+1)^2<7t/2$, so $x>t-2$.
+The dimension equation for $Y^2$ gives $cx<y^2<E/2$; therefore
+\[
+ c<\frac{7t}{4(t-2)}<2,\qquad c\leq1.
+\]
+Choose a negative eigenvalue $v$ of $N_X$. It is a nonidentity
+Frobenius--Perron conjugate, with $-1/2<v<0$.
+Let $u$ be the corresponding conjugate of $y$.
+The equation for $XY$ becomes
+\[
+ v(u-b)=c(2u+1).
+\]
+If $u\leq-1/2$, its left side is positive and its right side is
+nonpositive, a contradiction. Hence $u>-1/2$.
+The equation for $Y^2$ now gives
+\[
+ u^2=1+cv+s(2u+1)>\frac12.
+\]
+Thus $u>1/\sqrt2$, contradicting \eqref{eq:short-codegrees}, since the corresponding
+formal codegree satisfies
+\[
+ f'=1+v^2+u^2+(u+1)^2>3+\sqrt2>4.
+\]
 
-By \eqref{eq:short-dominance},
-\[
- E=1+y^2+(y+1)^2<\frac72t,
- \qquad x^2=t^2-E>(t-4)^2.
-\]
-The dimension equation for $Y^2$ gives $cx<y^2<E/2$, whence
-\[
- c<\frac{7t}{4(t-4)}<2.
-\]
-Thus $c\leq1$. The equation for $XY$ gives
-\[
- \delta:=y-b=\frac{c(2y+1)}x\geq0,\qquad
- \delta^2\leq\frac{2E-3}{D-E}<\frac7{t-7/2}<1.
-\]
-For either nonidentity embedding of $K$, write $u=y'$ and $v=x'$.
-By \eqref{eq:short-small-eigenvalues}, $|v|<1/2$. Applying the embedding
-to the equation for $Y^2$ gives
-\[
- u^2=1+cv+s(2u+1).
-\]
-If $u\geq-1/2$, then $c\leq1$ and $s\geq0$ give $u^2>1/2$,
-hence $u>1/\sqrt2$. Its formal codegree would satisfy
-\[
- f'=1+v^2+u^2+(u+1)^2>3+\sqrt2>4,
-\]
-contrary to \eqref{eq:short-codegrees}. Thus $y',y''<-1/2$, and
-\eqref{eq:cubic-trace} gives
-\[
- 2s=(y-b)+y'+y''<1-1=0,
-\]
-a contradiction. This completes the proof.
+Both possible ranks are excluded, proving $\FPdim(\mathcal C)<3600$ in the remaining
+case. Finally $\mu(R)^2\leq \FPdim(\mathcal C)$ implies $\mu(R)<60$, hence
+$\mu(R)\leq59$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
-Let $\mathcal C$ be a pivotal categorification of $R$ and put
-$D=\FPdim(\mathcal C)$. If it has a non-self-dual simple,
-Lemma~\ref{lem:nonselfdual} gives $D<45$. Otherwise,
-Lemma~\ref{lem:exceptional} either gives $D<576$ or supplies a
-pseudo-unitary Galois conjugate with the same fusion ring.
-Proposition~\ref{prop:pu} then gives $D<3600$.
-The preliminary bound $\mu(R)^2\leq D$ implies $\mu(R)<60$, hence
-$\mu(R)\leq59$ since fusion coefficients are integers.
-\end{proof}
-
-\section{Proof of Theorem \ref{thm:main}}\label{sec:established}
+\section{Proof of Theorem \ref*{thm:main}}\label{sec:established}
 
 The fifteen Grothendieck rings arising from Table \ref{tab:models} are pairwise nonisomorphic: the global Frobenius--Perron dimension is an invariant of fusion rings, and the fusion categories $\mathrm{Vec}_{C_2\times C_2}$ and $\mathrm{Vec}_{C_4}$, as well as $PSU(2)_6$ and the principal even part of $S'$, do not have the same fusion rules. 
-Thanks to Lemma \ref{lem:spherical}, it is therefore enough to show that there are, up to isomorphism, at most fifteen fusion rings of rank four admitting a spherical categorification. 
+By Theorem~\ref{thm:sphericality}, it is therefore enough to show that at most fifteen fusion rings of rank four admit a spherical categorification.
 
 By Theorem \ref{thm:uniform}, such a ring must have global Frobenius--Perron dimension less than $3600$. 
 We show below that there are $8977$ fusion rings of rank four whose global Frobenius--Perron dimension is less than $3600$.
 To prove Theorem \ref{thm:main}, we therefore need to rule out all but fifteen of these fusion rings. 
 This is done using the exclusion criteria stated in Sections \ref{sec:spherical} and \ref{sec:central}. 
 
-The enumeration uses the following elementary criterion for associativity. 
+The \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/enumerate.cpp}{enumeration} uses the following elementary criterion for associativity.
 
 \begin{lemma}\label{lem:commuting-multiplication}
 Let $A$ be a commutative ring and let $M$ be a $A$-module with a
@@ -1069,29 +1375,30 @@ and their pairwise commutativity is equivalent to
 \end{align}
 
 The following commands compute all solutions of \eqref{eq:sd-assoc} or \eqref{eq:ns-assoc} with $\FPdim(R)<3600$ (and so $\mu(R)\leq 59$ by Lemma \ref{lem:commutative}); they are $8977$ up to fusion ring isomorphism:
-\begin{verbatim}
-python3 supplementary/census/generate.py   
-python3 supplementary/census/verify_census.py 
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/generate.py}{\texttt{python3 supplementary/census/generate.py}}\\
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/census/verify_census.py}{\texttt{python3 supplementary/census/verify\_census.py}}
+\end{flushleft}
 
-Run all commands from the package root, alongside
-\texttt{manuscript.tex} and the \texttt{supplementary} directory.
+Run all commands from the \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/tree/main}{repository root}, alongside
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/manuscript.tex}{\texttt{manuscript.tex}}
+and the \href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/tree/main/supplementary}{\texttt{supplementary} directory}.
 They require Python~3.10 or later and SymPy; census generation also
 requires a C++17 compiler. The
-\hyperlink{code-data-certificates}{Code, data and certificates paragraph}
-in the introduction links to the verification guide and all supporting files.
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/README.md}{verification guide}
+documents the checks and supporting files.
 No external census is used.
 
 Theorem \ref{prop:subring-Fibo} excludes $1676$ rings containing a rank-two fusion subring with $x^2=1+ax$ and $a\geq2$.
 The command
-\begin{verbatim}
-python3 supplementary/stages.py rank-two
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/stages.py}{\texttt{python3 supplementary/stages.py rank-two}}
+\end{flushleft}
 checks these exclusions and leaves $7301$ rings.
 Among these rings, the command
-\begin{verbatim}
-python3 supplementary/stages.py d-number
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/stages.py}{\texttt{python3 supplementary/stages.py d-number}}
+\end{flushleft}
 rules out $6541$ fusion rings that have a formal codegree failing the
 $d$-number condition of Theorem \ref{prop:d-number}. 
 It remains $760$ fusion rings.
@@ -1100,17 +1407,17 @@ Let $R$ be one of these $760$ fusion rings and assume that it is the Grothendiec
 Each character of $R$ gives candidate values for $\dim_\mathcal{C}(V)$ for every simple object $V\in \mathcal{O}(\mathcal{C})$. 
 These numbers must satisfy some conditions according to Subsections \ref{sub-sec2.2} and \ref{sub-sec2.4}: they are nonzero real numbers, $\dim_\mathcal{C}(V)=\dim_\mathcal{C}(V^*)$ for all simple objects $V$, Ostrik's inequality \eqref{eq:spherical-mass}, and, for every formal codegree $f$ of $R$, the field $\Q(\dim(\mathcal{C})/f)$ is an abelian extension of $\Q$ and $\dim(\mathcal{C})/f$ has integral norm. 
 The command
-\begin{verbatim}
-python3 supplementary/stages.py spherical
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/stages.py}{\texttt{python3 supplementary/stages.py spherical}}
+\end{flushleft}
 eliminates $595$ rings for which no character satisfies all of the above conditions, leaving $165$ rings.
 
 
 Among these $165$ rings, the published family restrictions in
 Subsection~\ref{sub-sec2.4} give $90$ further exclusions. The command
-\begin{verbatim}
-python3 supplementary/stages.py families
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/stages.py}{\texttt{python3 supplementary/stages.py families}}
+\end{flushleft}
 checks the full fusion rules of those families and leaves $75$ rings.
 
 Now, if $R$ is one of these $75$ fusion rings, we write $S_R$ for the set of characters of $R$ passing all the arithmetic conditions above. 
@@ -1118,21 +1425,16 @@ This is a non-empty set by construction.
 Among these $75$ fusion rings $R$, we consider those for which $\dim(\mathcal{C})$ and $\FPdim(\mathcal{C})$ are Galois conjugates for all characters in $S_R$. 
 For each character in $S_R$, Lemma \ref{lem:galois-reduction} tells us that $\mathcal{C}$ can be assumed pseudo-unitary, possibly after replacing $\mathcal{C}$ by a Galois conjugate depending on the character.
 The command 
-\begin{verbatim}
-python3 supplementary/stages.py central
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/stages.py}{\texttt{python3 supplementary/stages.py central}}
+\end{flushleft}
 excludes $60$ rings in this subset: every possible low induction matrix violates at least one necessary condition in Section~\ref{sec:central}.
 There remain $15$ fusion rings, identified with Table~\ref{tab:models} by the command
-\begin{verbatim}
-python3 supplementary/stages.py models
-\end{verbatim}
+\begin{flushleft}
+\href{https://github.com/sebastienpalcoux/fusion-categories-rank-four/blob/main/supplementary/stages.py}{\texttt{python3 supplementary/stages.py models}}
+\end{flushleft}
 This proves Theorem~\ref{thm:main}. \qed
 
-
-\par\smallskip
-The non-necessarily pivotal case is the subject of our work
-in progress, \emph{Classifying Grothendieck rings of general fusion
-categories of rank four}.
 
 \subsection*{Acknowledgments}
 S\'ebastien Palcoux is supported by the National Natural Science
@@ -1164,6 +1466,12 @@ P. Bruillard,
 S.-H. Ng, J. Plavnik, E. Rowell and Z. Wang,
 New York J. Math. \textbf{22} (2016), 775--800.
 \href{https://nyjm.albany.edu/j/2016/22-36.html}{Journal article}.
+
+\bibitem{DLN}
+C. Dong, X. Lin and S.-H. Ng,
+\emph{Congruence property in conformal field theory},
+Algebra Number Theory \textbf{9} (2015), 2121--2166.
+\href{https://doi.org/10.2140/ant.2015.9.2121}{doi:10.2140/ant.2015.9.2121}.
 
 \bibitem{DongSelfDual4}
 J. Dong,
@@ -1208,29 +1516,23 @@ D. E. Evans and C. Jones,
 Comm. Math. Phys. \textbf{406} (2025), article 167.
 \href{https://doi.org/10.1007/s00220-025-05337-y}{doi:10.1007/s00220-025-05337-y}.
 
+\bibitem{GannonSchopieray}
+T. Gannon and A. Schopieray,
+\emph{Algebraic number fields generated by dimensions in fusion rings},
+Commun. Number Theory Phys. \textbf{18} (2024), 705--743.
+\href{https://doi.org/10.4310/CNTP.241202233757}{doi:10.4310/CNTP.241202233757}.
+
 \bibitem{GrossmanSnyder}
 P. Grossman and N. Snyder,
 \emph{Quantum subgroups of the Haagerup fusion categories},
 Comm. Math. Phys. \textbf{311} (2012), 617--643.
 \href{https://doi.org/10.1007/s00220-012-1427-x}{doi:10.1007/s00220-012-1427-x}.
 
-\bibitem{HaggeHong}
-T. J. Hagge and S.-M. Hong,
-\emph{Some non-braided fusion categories of rank three},
-Commun. Contemp. Math. \textbf{11} (2009), no.~4, 615--637.
-\href{https://doi.org/10.1142/S0219199709003521}{doi:10.1142/S0219199709003521}.
-
 \bibitem{HongRowell}
 S.-M. Hong and E. C. Rowell,
 \emph{On the classification of the Grothendieck rings of non-self-dual modular categories},
 J. Algebra \textbf{324} (2010), 1000--1015.
 \href{https://doi.org/10.1016/j.jalgebra.2009.11.044}{doi:10.1016/j.jalgebra.2009.11.044}.
-
-\bibitem{HornJohnson}
-R. A. Horn and C. R. Johnson,
-\emph{Matrix analysis}, second edition,
-Cambridge University Press, Cambridge, 2013.
-\href{https://doi.org/10.1017/CBO9781139020411}{doi:10.1017/CBO9781139020411}.
 
 \bibitem{IzumiE8}
 M. Izumi,
@@ -1327,6 +1629,11 @@ A. Schopieray,
 \emph{Categorification of integral group rings extended by one dimension},
 J. Lond. Math. Soc. (2) \textbf{108} (2023), 1617--1641.
 \href{https://doi.org/10.1112/jlms.12789}{doi:10.1112/jlms.12789}.
+
+\bibitem{SchopierayBlock}
+A. Schopieray,
+\emph{The dimension block of a spherical fusion category},
+\href{https://arxiv.org/abs/2609.35287}{arXiv:2609.35287} (2026).
 
 \bibitem{TambaraYamagami}
 D. Tambara and S. Yamagami,

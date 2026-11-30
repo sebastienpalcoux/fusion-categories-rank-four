@@ -1,10 +1,19 @@
 # Positive and adversarial regressions
 
+**General rank-four classification · 30 November 2026.**
+
+[Manuscript](../../manuscript.pdf) · [Verification guide](../README.md) ·
+[Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
+
 The principal runner executes all 54 checks in `regression.py` normally and
 under Python `-O`. The reports give the exact rejection messages. Tests accept
 valid certificates and reject deliberate corruptions without changing the
 release ledger. A negative test requires the verifier's explicit mathematical
 rejection, rather than an incidental exception.
+
+The [certificate tests](regression.py) write [results.json](results.json)
+and [results_optimized.json](results_optimized.json).
+The [stage tests](stages_regression.py) write [stages_results.json](stages_results.json).
 
 The checks cover omitted character or low-part branches, duplicated branches,
 incorrect induction rows, missing positive-dimension proofs, null witnesses,
@@ -31,7 +40,7 @@ using its separate root-field splitting calculation.
 
 ## Fourth-indicator witnesses
 
-R2 is a positive control for the fourth-indicator corollary in Section 3.
+R2 is a positive control for the fourth-indicator corollary in Section 4.
 Its four low-part branches have floor 16 and positive gaps 108, 76, 44 and 44.
 The verifier checks both exact inequalities defining the floor. Tests supply
 false floors 15 and 17 with matching recomputed gaps; these must still be

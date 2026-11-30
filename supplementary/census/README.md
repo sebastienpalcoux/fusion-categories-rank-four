@@ -1,9 +1,19 @@
 # Exact bounded rank-four census
 
-Section 5 of the manuscript gives the two complete presentations and the
+**General rank-four classification · 30 November 2026.**
+
+[Manuscript](../../manuscript.pdf) · [Verification guide](../README.md) ·
+[Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
+
+The release contains [8,977 fusion rings](data/rings.jsonl), also available as
+[compressed JSONL](data/rings.jsonl.gz), with [counts by multiplicity](data/counts.csv)
+and a [hash manifest](data/manifest.json). The [generator](generate.py) and
+[verifier](verify_census.py) implement the search and replay described below.
+
+Section 6 of the manuscript gives the two complete presentations and the
 commuting-multiplication lemma. The reference
 search uses generic exact linear algebra rather than case-specific formulas.
-The principal guide is `../README.md`; `data/counts.csv` retains all 59
+The principal guide is [../README.md](../README.md); `data/counts.csv` retains all 59
 multiplicity rows. Stable representative conventions preserve every census ID.
 
 ## Reference algorithm
@@ -11,8 +21,8 @@ multiplicity rows. Stable representative conventions preserve every census ID.
 For each self-dual tuple `(b,c,d,e,f)` in `[0,M]^5`, reject it early if
 `2+2*b*b+2*c*c+d*d+2*e*e+f*f >= D`. Indeed the corresponding Casimir diagonal
 is this expression plus `a*a`, whereas every diagonal is at most the largest
-eigenvalue `FPdim`. Section 4 supplies `D=3600` and `M=59` for the pivotal
-classification. The census itself includes every abstract fusion ring in
+eigenvalue `FPdim`. Section 5 supplies `D=3600` and `M=59`; sphericality from Section 3
+makes this bound apply to every rank-four complex fusion category. The census itself includes every abstract fusion ring in
 this dimension window, without assuming categorifiability.
 
 The first five self-dual equations are linear in `(a,g,h,i,j)` for fixed

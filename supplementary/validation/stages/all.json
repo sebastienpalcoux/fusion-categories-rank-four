@@ -1687,7 +1687,7 @@
         8975,
         8976
       ],
-      "seconds": 0.204806
+      "seconds": 0.209709
     },
     {
       "command": "d-number",
@@ -8237,7 +8237,7 @@
         8971,
         8972
       ],
-      "seconds": 11.011764
+      "seconds": 10.479246
     },
     {
       "command": "spherical",
@@ -8841,7 +8841,7 @@
         8945,
         8957
       ],
-      "seconds": 6.597753
+      "seconds": 5.799262
     },
     {
       "command": "families",
@@ -8940,7 +8940,7 @@
         576,
         577
       ],
-      "seconds": 0.018068
+      "seconds": 0.015822
     },
     {
       "command": "central",
@@ -9009,7 +9009,7 @@
         6640,
         7175
       ],
-      "seconds": 1.383772
+      "seconds": 1.419804
     }
   ],
   "census_count": 8977,
@@ -9105,5 +9105,5 @@
     "nonabelian_codegrees": 2
   },
   "scope": "Fresh finite filters and exact certificate replay; model existence uses the cited mathematical constructions.",
-  "seconds": 20.433191
+  "seconds": 19.022356
 }

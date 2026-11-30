@@ -73,5 +73,5 @@
   "all_six_basis_permutations": true,
   "exact_dimension_bound": true,
   "complete_regeneration": false,
-  "elapsed_seconds": 3.998
+  "elapsed_seconds": 3.658
 }

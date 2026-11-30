@@ -45,7 +45,7 @@ def low_matrices(row_sets,B,roots):
     return out
 
 def low_data(rows,B,ds,K):
-    """For center-indexed rows, compute Q=B-L.T*L and W=L.T*L*d."""
+    """Compute Q=B-L.T*L and W=L.T*L*d, with W[i]=FPdim(I(X_i)_low)."""
     L=s.Matrix(rows);G=L.T*L;Q=B-G
     W=[sum((K(int(G[i,j]))*ds[j] for j in range(4)),K.zero) for i in range(4)]
     return Q,W
@@ -54,7 +54,7 @@ def row_gap(i,W,ds,D,K,du):
     return K(3)*W[i]-D*ds[i] if du[i]!=i else K(9)*W[i]-D*(K(3)*ds[i]+K(2))
 
 def third_indicator_gap(i,W,ds,D,K,du,R):
-    """Gap in 36 W_i <= D(10 d_i + 8 + 2 N_ii^{i*})."""
+    """Gap in 36 FPdim(I(X_i)_low) <= D(10 d_i + 8 + 2 N_ii^{i*})."""
     return K(36)*W[i]-D*(K(10)*ds[i]+K(8)+K(2*R[i][i][du[i]]))
 
 def algebraic_floor(value,K,emb):
@@ -73,7 +73,7 @@ def fourth_indicator_bound(i,ds,K,du,R):
     return (K(10)*ds[i]+K(71*int(du[i]==i))+K(30*R[i][i][du[i]]))/K(9)
 
 def fourth_indicator_gap(i,W,ds,D,K,m):
-    """Gap in 32 W_i <= D(7 d_i + m), for the certified floor m."""
+    """Gap in 32 FPdim(I(X_i)_low) <= D(7 d_i + m), for the certified floor m."""
     return K(32)*W[i]-D*(K(7)*ds[i]+K(m))
 
 def low_failure(cols,B,ds,D,K,emb,du,R):

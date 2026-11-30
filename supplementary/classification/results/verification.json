@@ -5,13 +5,13 @@
   "checked_rings": 8977,
   "verified_models": 15,
   "verified_filters": {
-    "formal_codegree_dnumber": 6541,
-    "spherical_arithmetic": 595,
-    "published_rank_four_families": 90,
     "model": 15,
     "central_induction": 60,
+    "published_rank_four_families": 90,
+    "formal_codegree_dnumber": 6541,
+    "spherical_arithmetic": 595,
     "rank_two": 1676
   },
-  "seconds": 7.139374,
+  "seconds": 6.990868,
   "all_checks_passed": true
 }

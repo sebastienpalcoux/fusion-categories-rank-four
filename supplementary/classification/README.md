@@ -1,11 +1,19 @@
 # Classification software
 
-The principal guide is `../README.md`. This directory contains the producer,
-certificate replay, reference model fusion data and exact arithmetic routines.
-The certificate schema is 5.
+**General rank-four classification · 30 November 2026.**
+
+[Manuscript](../../manuscript.pdf) · [Verification guide](../README.md) ·
+[Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
+
+This directory contains the [producer](classify.py), [certificate replay](verify.py),
+[reference model fusion data](models.json) and exact arithmetic routines.
+The [certificate ledger](results/certificates.jsonl) and [stage summary](results/summary.json)
+record the exclusions and the fifteen surviving model identifications.
+The principal guide is [../README.md](../README.md). The certificate schema is 5.
 
 | Stage | Excluded | Remaining |
 | --- | ---: | ---: |
+| Complete bounded census | --- | 8,977 |
 | Rank-two fusion subrings | 1,676 | 7,301 |
 | Formal-codegree d-number condition | 6,541 | 760 |
 | Spherical-character arithmetic | 595 | 165 |
@@ -13,8 +21,8 @@ The certificate schema is 5.
 | Central induction | 60 | 15 |
 
 All 8,962 exclusions have computational certificates. The central stage uses
-the second-, third- and fourth-indicator corollaries and the involution
-proposition in Section 3. The S(2) and R2 examples there illustrate two of
+the second-, third- and fourth-indicator bounds and the involution
+proposition in Section 4. The S(2) and R2 examples there illustrate two of
 these exclusions by hand.
 
 Run from the package root:
@@ -35,7 +43,7 @@ python3 supplementary/stages.py models --workers 4
 The arithmetic stage checks every character orbit. Its cyclotomicity test
 uses exact Galois groups of degree-three or degree-four irreducible Casimir
 factors. The independent audit instead tests splitting in a root field.
-Formal-codegree field containment and the earlier prime-ideal witness search
+Formal-codegree field containment and prime-ideal witness search
 are not used. An unresolved calculation or null local witness never
 constitutes an exclusion. Replay checks the stated witness rather than
 requiring the producer's first discoverable witness.
