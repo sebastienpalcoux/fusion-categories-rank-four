@@ -1,6 +1,6 @@
 # Verification guide
 
-**General rank-four classification · 30 November 2026.**
+**General rank-four classification · 7 December 2026.**
 
 [Manuscript](../manuscript.pdf) · [Project overview](../README.md) ·
 [Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
@@ -10,7 +10,10 @@ exclusion certificates, and programs for the classification of complex fusion
 categories of rank four. The mathematical arguments are in the unified
 `manuscript.tex`; the computations implement its finite arithmetic and
 exclusion criteria. Published existence results supply the categorifications
-of the fifteen surviving fusion rings.
+of the fifteen surviving fusion rings. Section 5 supplies the bound
+**FPdim < 3600**, hence multiplicity **at most 59**. Its final proof uses
+the companion vanishing paper's structural character lemmas and the
+existing concentration estimates; this shortening adds no finite computation.
 
 ## Files at a glance
 
@@ -21,6 +24,7 @@ of the fifteen surviving fusion rings.
 | Census | [Guide](census/README.md) · [8,977 fusion rings](census/data/rings.jsonl) · [Compressed data](census/data/rings.jsonl.gz) · [Multiplicity counts](census/data/counts.csv) |
 | Exclusions | [Classification guide](classification/README.md) · [Certificate ledger](classification/results/certificates.jsonl) · [Stage summary](classification/results/summary.json) |
 | Models | [Fusion tensors](classification/models.json) · [Displayed model data](model_table.json) |
+| Self-dual route | [Checker](merge_verify.py) · [Report](validation/merge-verification.json) |
 | Additional checks | [Independent audits](independent/README.md) · [Regression tests](tests/README.md) |
 
 ## Running the checks
@@ -109,9 +113,11 @@ same data. The verifier checks their agreement, including all 59 multiplicity
 rows of the CSV. The uncompressed JSON hash is the portable data invariant;
 compressed bytes can depend on the compression library.
 
-The enumeration uses the two complete presentations in Section 6. Its generic
-exact row reduction, early dimension rejection and exhaustive free-coordinate
-loops are explained in `census/README.md`. `census/data/manifest.json` records
+Section 6 isolates the remaining self-dual classification. The supplement
+retains the complete enumeration of both duality types, using the self-dual
+and dual-pair presentations. Its generic exact row reduction, early dimension
+rejection and exhaustive free-coordinate loops are explained in
+`census/README.md`. `census/data/manifest.json` records
 source and data hashes. The census has no external data dependency.
 
 `classification/models.json` supplies the fifteen reference fusion rings.
@@ -125,9 +131,9 @@ has order ten and `PSU(2)_n` denotes the adjoint subcategory of `SU(2)_n`.
 
 ## Successive exclusion stages
 
-The exclusion order puts spherical-character arithmetic before the published
-rank-four family classifications. Each row counts rings excluded for the
-first time at that stage.
+The complete-census exclusion order puts spherical-character arithmetic
+before the published rank-four family classifications. Each row counts rings
+excluded for the first time at that stage.
 
 | Stage | Excluded | Remaining |
 | --- | ---: | ---: |
@@ -168,6 +174,29 @@ census ID. `summary.json` and `survivors.json` are derived outputs. Replay
 checks the supplied witness, coverage, stage memberships and model identities;
 it need not rediscover the producer's first possible witness. The producer's
 ordering only makes its output reproducible. The classification schema is 5.
+
+## Self-dual route and duality checks
+
+Larson's classification and the S(2) example settle the non-self-dual part.
+For the remaining self-dual part, the manuscript applies the rank-two,
+EIP-family, d-number, Frobenius–Perron arithmetic and central-induction
+tests in that order, giving
+
+**8883 → 7207 → 6768 → 270 → 68 → 9**.
+
+Run the separate check from the repository root:
+
+```sh
+python3 supplementary/merge_verify.py
+```
+
+It recomputes this self-dual route and verifies its nine model survivors,
+the displayed duality table, equality of the FP-only and all-character
+arithmetic survivor sets, and the S(2) certificate. The central exclusions
+split as 59 self-dual rings and S(2). Its report is
+[validation/merge-verification.json](validation/merge-verification.json).
+The complete-census ledger and the stage commands above retain their
+original order and include both duality types.
 
 ## Spherical-character certificates
 
@@ -235,8 +264,8 @@ S(2) is excluded using the non-self-dual second-indicator inequality; the
 corresponding example in Section 4 gives the short calculation. R2 is excluded
 by the fourth-indicator bound. Its four recorded low-part witnesses have
 floor 16 and positive gaps 108, 76, 44 and 44. The hand calculation in Section 4
-uses the uniform lower bound `W_X >= 7+30*delta` and gives the contradiction
-`44 <= 0`. The independent fourth audit also retains symbolic consistency
+uses the uniform lower bound `FPdim(I(X)_low) >= 7+30*delta` and gives the
+contradiction `44 <= 0`. The independent fourth audit also retains symbolic consistency
 checks for a related family; the individual finite certificates suffice for
 their actual census exclusions.
 
@@ -248,7 +277,7 @@ different implementations where indicated:
 | Program | Checks | Shared or mathematical inputs |
 | --- | --- | --- |
 | `sphericality/verify.py` | Exact quadratic descent and quartic polynomial/moment enumeration, including the positive-square resultant and final Fourier contradiction | Sphericalization, Fourier estimates, field reductions, and the Fibonacci conclusion proved in Section 3; no census or classification imports. |
-| `census/verify_census.py` | Fusion axioms, distinct isomorphism classes, dimension certificates, hashes and derived data | Presentation and canonicalization utilities; coverage follows the exhaustive search in Section 6. |
+| `census/verify_census.py` | Fusion axioms, distinct isomorphism classes, dimension certificates, hashes and derived data | Presentation and canonicalization utilities; coverage follows the exhaustive search documented in the census guide and used in Section 6. |
 | `independent/independent_central_audit.py` | Arithmetic and induction certificates using spectral adjugates, resultant norms, full integer boxes and all low-row products before symmetry quotienting; separate root-field splitting check for cyclotomicity | SymPy and the mathematical criteria; no production imports. |
 | `independent/independent_fourth_audit.py` | Fourth-indicator polynomials and integer combination; R2 formal codegrees, low-weight bound, floor and every recorded fourth witness | Indicator and central-induction theorems; no production imports. |
 | `independent/independent_models.py` | Model-rule reconstruction and explicit fusion-ring isomorphisms | Published existence of the categorical models. |

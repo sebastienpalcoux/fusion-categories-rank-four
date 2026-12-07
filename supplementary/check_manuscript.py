@@ -81,9 +81,9 @@ def check_stage_numbers(source,summary):
     snippets={
       'rank_two':('excludes ${excluded}$ rings containing a rank-two', 'leaves ${remaining}$ rings.'),
       'formal_codegree_dnumber':('rules out ${excluded}$ fusion rings', 'It remains ${remaining}$ fusion rings.'),
-      'spherical_arithmetic':('eliminates ${excluded}$ rings', 'leaving ${remaining}$ rings.'),
+      'spherical_arithmetic':('excludes ${excluded}$ rings for which every candidate fails.', 'On each of the ${remaining}$ survivors'),
       'published_rank_four_families':('give ${excluded}$ further exclusions.', 'leaves ${remaining}$ rings.'),
-      'central_induction':('excludes ${excluded}$ rings in this subset', 'There remain ${remaining}$ fusion rings')}
+      'central_induction':('excludes ${excluded}$ of these rings because none admits a low induction matrix', 'There remain ${remaining}$ fusion rings')}
     for key in expected_order:
         for template in snippets[key]:
             require(template.format(**stages[key]) in normalized,'displayed stage count differs: '+key)

@@ -1,6 +1,6 @@
 # Exact bounded rank-four census
 
-**General rank-four classification · 30 November 2026.**
+**General rank-four classification · 7 December 2026.**
 
 [Manuscript](../../manuscript.pdf) · [Verification guide](../README.md) ·
 [Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
@@ -10,9 +10,12 @@ The release contains [8,977 fusion rings](data/rings.jsonl), also available as
 and a [hash manifest](data/manifest.json). The [generator](generate.py) and
 [verifier](verify_census.py) implement the search and replay described below.
 
-Section 6 of the manuscript gives the two complete presentations and the
-commuting-multiplication lemma. The reference
-search uses generic exact linear algebra rather than case-specific formulas.
+Section 6 of the manuscript isolates the remaining self-dual classification
+and gives the commuting-multiplication lemma. This supplement retains the
+complete census of both duality types. The self-dual ten-parameter and
+dual-pair six-parameter presentations are implemented in [rank4.py](rank4.py)
+and [enumerate.cpp](enumerate.cpp). The reference search uses generic exact
+linear algebra rather than case-specific formulas.
 The principal guide is [../README.md](../README.md); `data/counts.csv` retains all 59
 multiplicity rows. Stable representative conventions preserve every census ID.
 

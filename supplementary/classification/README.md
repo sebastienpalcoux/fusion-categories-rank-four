@@ -1,6 +1,6 @@
 # Classification software
 
-**General rank-four classification · 30 November 2026.**
+**General rank-four classification · 7 December 2026.**
 
 [Manuscript](../../manuscript.pdf) · [Verification guide](../README.md) ·
 [Repository](https://github.com/sebastienpalcoux/fusion-categories-rank-four)
@@ -10,6 +10,7 @@ This directory contains the [producer](classify.py), [certificate replay](verify
 The [certificate ledger](results/certificates.jsonl) and [stage summary](results/summary.json)
 record the exclusions and the fifteen surviving model identifications.
 The principal guide is [../README.md](../README.md). The certificate schema is 5.
+The table records the complete-census order used by the producer and stage commands.
 
 | Stage | Excluded | Remaining |
 | --- | ---: | ---: |
@@ -39,6 +40,11 @@ The final command also replays all fifteen model certificates:
 ```sh
 python3 supplementary/stages.py models --workers 4
 ```
+
+The manuscript also gives an early-family self-dual route with nine survivors.
+The separate [merge_verify.py](../merge_verify.py) check recomputes that route
+and compares it with the full-census result; see the
+[self-dual verification guide](../README.md#self-dual-route-and-duality-checks).
 
 The arithmetic stage checks every character orbit. Its cyclotomicity test
 uses exact Galois groups of degree-three or degree-four irreducible Casimir

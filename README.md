@@ -3,7 +3,7 @@
 Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis,
 *Classifying Grothendieck rings of fusion categories of rank four*.
 
-**General rank-four classification · 30 November 2026.**
+**General rank-four classification · 7 December 2026.**
 
 Repository: <https://github.com/sebastienpalcoux/fusion-categories-rank-four>
 
@@ -44,13 +44,23 @@ Section 3 follows the preliminaries and is organized around a sharper
 dichotomy: a rank-four category has a pseudo-unitary Galois conjugate, or
 has global dimension 5 and the Fibonacci-product fusion ring. It reuses
 the existing character identities, d-number criterion and rank-two input.
-The later dimension bound applies this theorem directly.
+Corollary 3.6 consequently gives a pseudo-unitary model of every
+categorifiable rank-four fusion ring. The family restrictions, exclusion
+examples and dimension bound are applied to that model.
 
 Section 4 derives the second- and third-indicator bounds from one
 nonnegative polynomial, then gives the fourth-indicator and induction-row
 criteria. Its weighted sums feed Section 5: the fusion matrix of the simple
-object of largest dimension becomes singular, and its two possible ranks are excluded by matrix
-minors and a negative eigenvalue.
+object of largest dimension becomes singular. Section 5.2 then uses the
+structural character lemmas for vanishing fusion rings of rank four and
+the formal-codegree bounds to obtain a contradiction from a negative eigenvalue.
+
+Section 6 separates the six non-self-dual rings and makes the remaining
+self-dual route explicit: **8883 → 7207 → 6768 → 270 → 68 → 9**.
+This order applies the EIP family restriction before the arithmetic tests
+and is recomputed by the [self-dual workflow verifier](supplementary/merge_verify.py).
+The original complete-census workflow remains available for both duality types.
+
 All theoretical arguments are in the manuscript. The supplement contains
 executable arithmetic, data and certificates.
 
@@ -61,11 +71,14 @@ Use Python 3.10 or later. From this directory:
 ```sh
 python3 -m pip install -r supplementary/classification/requirements.txt
 python3 supplementary/check.py --verify-only --workers 4
+python3 supplementary/merge_verify.py
 ```
 
 The common runner checks the Section 3 arithmetic, the bounded census,
 all exclusion certificates, stage counts, independent audits, model tensors
-and displayed manuscript data. To run only the Section 3 arithmetic:
+and displayed manuscript data. The additional verifier checks the self-dual
+route, the duality-stage table and the equivalence of FP-only and all-character
+arithmetic survivors. To run only the Section 3 arithmetic:
 
 ```sh
 python3 supplementary/sphericality/verify.py
@@ -101,11 +114,11 @@ pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
 
 The bibliography is included in `manuscript.tex`; BibTeX is not required.
 The manuscript uses the supplied 11-point AMS article format and standard
-one-inch margins on all four sides. The compiled manuscript has 20 pages.
+one-inch margins on all four sides. The compiled manuscript has 21 pages.
 
 ## Provenance
 
-This release, dated **30 November 2026**, extends the authors' revised
+This release, dated **7 December 2026**, extends the authors' revised
 DPP manuscript of 9 November 2026 from pivotal categorifications to all
 complex fusion categories of rank four.
 
