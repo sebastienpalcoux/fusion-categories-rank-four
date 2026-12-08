@@ -34,9 +34,9 @@
 \newcommand{\Near}{\mathrm{NG}}
 \numberwithin{equation}{section}
 \allowdisplaybreaks
-\hypersetup{pdftitle={Classifying Grothendieck rings of fusion categories of rank four},pdfauthor={Jingcheng Dong, Sebastien Palcoux, and Arnaud Plessis}}
+\hypersetup{pdftitle={Classifying Grothendieck rings of rank-four fusion categories},pdfauthor={Jingcheng Dong, Sebastien Palcoux, and Arnaud Plessis}}
 
-\title[Grothendieck rings of rank four]{Classifying Grothendieck rings of fusion categories of rank four}
+\title[Grothendieck rings of rank four]{\rev{Classifying Grothendieck rings of rank-four fusion categories}}
 \author{Jingcheng Dong}
 \address{College of Mathematics and Statistics, and Center for Applied Mathematics of Jiangsu Province, Nanjing University of Information Science and Technology, Nanjing 210044, China}
 \email{jcdong@nuist.edu.cn}
@@ -52,7 +52,7 @@
 \begin{document}
 \begin{abstract}
 \rev{We classify, up to fusion ring isomorphism, the Grothendieck rings of
-complex fusion categories of rank four. There are exactly fifteen, each
+rank-four complex fusion categories. There are exactly fifteen, each
 admitting a unitary categorification. The proof has three stages. First,
 we prove that every rank-four fusion category admits a spherical structure
 and that its Grothendieck ring has a pseudo-unitary model. The
@@ -68,6 +68,7 @@ classification.}
 \setcounter{tocdepth}{2}
 \tableofcontents
 
+\clearpage
 \section{Introduction}
 \begingroup\revisioncolor
 All fusion categories in this paper are over $\C$.
@@ -102,8 +103,8 @@ below this dimension bound, combined with known and new exclusion
 criteria, yields the following theorem.
 
 \begin{theorem}\label{thm:main}
-Up to fusion ring isomorphism, there are exactly fifteen fusion rings
-of rank four that admit a categorification. They are listed in
+Up to fusion ring isomorphism, there are exactly fifteen
+Grothendieck rings of rank-four complex fusion categories. They are listed in
 Table~\ref{tab:models}, and all admit a unitary categorification.
 \end{theorem}
 
@@ -230,7 +231,7 @@ A fusion ring of rank at most five is commutative by \cite[Proposition~9.2]{Inte
 
 Let $R$ be a commutative fusion ring of rank $r$.
 It then has $r$ characters, denoted by $\chi_0,\dots, \chi_{r-1}$, and one of them is the homomorphism $\FPdim$, say $\chi_0$ \cite[Proposition 3.3.6 (3)]{EGNO}.
-Given $j$, the \textit{formal codegree} of $\chi_j$ is the real number $f_j=\sum_{i=0}^{r-1} \vert \chi_j(b_i)\vert^2$.
+Given $j$, the \textit{formal codegree} of $\chi_j$ is the \rev{positive} number $f_j=\sum_{i=0}^{r-1} \vert \chi_j(b_i)\vert^2$.
 Since $\chi_j(b_i)$ is an eigenvalue of $N_i$, we infer that $f_j$ is an algebraic integer and that $\vert \chi_j(b_i)\vert \leq d_i$; whence $f_j \leq \FPdim(R)= f_0$.
 Also, $\chi_j$ is a real character if $R$ is self-dual, since $N_i$ is then a real symmetric matrix for every $i$.
 
@@ -303,7 +304,7 @@ $\sigma(\dim(\mathcal C))=\FPdim(\mathcal C)$.
 
 A \textit{pivotal structure} on $\mathcal C$ is a monoidal natural isomorphism
 $j:\operatorname{Id}_{\mathcal C}\Rightarrow(-)^{**}$
-\cite[Definition~4.7.7]{EGNO}. It defines a dimension character $\chi$ on $K_0(\mathcal{C})$ by $\dim_{\mathcal C}(V):=\chi([V])$, which is nonzero on every simple object $V$ \cite[Propositions~4.7.12 and~4.8.4]{EGNO}.
+\cite[Definition~4.7.7]{EGNO}. It defines a dimension character $\chi$ on $K_0(\mathcal{C})$ by \rev{$\chi([V]):=\dim_{\mathcal C}(V)$}, which is nonzero on every simple object $V$ \cite[Propositions~4.7.12 and~4.8.4]{EGNO}.
 Moreover, \[
  \dim(\mathcal C)=
  \sum_{V\in\mathcal O(\mathcal C)}
@@ -328,7 +329,7 @@ gives the complete breakdown.}
 A fusion ring with basis $\{1,x\}$ and fusion rule $x^2=1+ax$ is
 categorifiable if and only if $a\in\{0,1\}$.
 \end{theorem}
-In any categorification of a fusion ring, a fusion subring spanned by a subset of the distinguished basis is realized by the full additive subcategory on the corresponding simples, since that subset is closed under duals and tensor product constituents.
+In any categorification of a fusion ring, a fusion subring spanned by a subset of the distinguished basis is realized by the full additive subcategory on the corresponding simples, \rev{since the corresponding simples are closed under duals and simple constituents of tensor products}.
 
 \begingroup\revisioncolor
 \begin{theorem}\label{thm:EIP}
@@ -417,6 +418,16 @@ More precisely, either $\mathcal C$ has a pseudo-unitary Galois conjugate, or
 \]
 \end{theorem}
 
+\begingroup\revisioncolor
+\begin{corollary}\label{cor:pu-model}
+Every categorifiable fusion ring of rank four admits a pseudo-unitary categorification.
+\end{corollary}
+\begin{proof}
+Galois conjugation preserves the based Grothendieck ring. In the first case of Theorem~\ref{thm:sphericality} we may therefore take a pseudo-unitary conjugate. In the exceptional case the unitary Fibonacci product $\Fib\boxtimes\Fib$ realizes the same ring \cite[\S3.4]{LPR}. For example, if $\sigma(\sqrt5)=-\sqrt5$, every Galois conjugate of $\Fib\boxtimes\Fib^\sigma$ has global dimension $5$ and Frobenius--Perron dimension $(15+5\sqrt5)/2$.
+\end{proof}
+\endgroup
+
+\rev{We now prove Theorem~\ref{thm:sphericality}.}
 Every Galois conjugate of $\dim(\mathcal C)$ is at most $\FPdim(\mathcal C)$ \cite[Proposition~8.21]{ENO}.
 If equality occurs, Lemma~\ref{lem:galois-reduction} gives a pseudo-unitary
 Galois conjugate, whose spherical structure transports to $\mathcal C$.
@@ -431,15 +442,7 @@ possibilities: a quadratic field, handled in Section~\ref{sec:sph-quadratic},
 and a quartic field, excluded in Section~\ref{sec:sph-quartic}.
 
 \subsection{Two character tables and one comparison}
-Let $\mathcal C$ be a complex fusion category of arbitrary rank $r$ and $\pi:\mathcal S\to\mathcal C$ the forgetful tensor functor from its sphericalization \cite[Definition~7.21.9 and Corollary~7.21.10]{EGNO}. \rev{For objects $(V,\phi),(W,\psi)$ of $\mathcal S$, the tensor product is $(V\otimes W,\phi\otimes\psi)$ under the canonical identification $V^{**}\otimes W^{**}\cong(V\otimes W)^{**}$. For $\phi:V\to V^{**}$ the dimension in $\mathcal S$ is the left quantum trace in $\mathcal C$ \cite[Definitions~4.7.1 and~4.7.11]{EGNO},
-\[
- \dim_{\mathcal S}(V,\phi)=\Tr_{\mathcal C}^{L}(\phi)
- =\operatorname{ev}_{V^*}\circ(\phi\otimes\mathrm{id}_{V^*})\circ\operatorname{coev}_V .
-\] Put $\varepsilon=(\one,-\mathrm{id})$, $\widetilde R=K_0(\mathcal S)$ and write
-\[
- q_\pm:\widetilde R\longrightarrow R_\pm=\widetilde R/([\varepsilon]\mp1),
- \qquad R=K_0(\mathcal C),\quad T=R_- .
-\]}
+Let $\mathcal C$ be a complex fusion category of arbitrary rank $r$ and $\pi:\mathcal S\to\mathcal C$ the forgetful tensor functor from its sphericalization \cite[Definition~7.21.9 and Corollary~7.21.10]{EGNO}. \rev{For objects $(V,\phi),(W,\psi)$ of $\mathcal S$, the tensor product is $(V\otimes W,\phi\otimes\psi)$ under the canonical identification $V^{**}\otimes W^{**}\cong(V\otimes W)^{**}$. For $\phi:V\to V^{**}$, the dimension in $\mathcal S$ is $\dim_{\mathcal S}(V,\phi)=\Tr_{\mathcal C}^{L}(\phi)$, the left quantum trace in $\mathcal C$ \cite[Definitions~4.7.1 and~4.7.11]{EGNO}. Put $\varepsilon=(\one,-\mathrm{id})$, $\widetilde R=K_0(\mathcal S)$ and $R=K_0(\mathcal C)$, and write $q_\pm:\widetilde R\to R_\pm=\widetilde R/([\varepsilon]\mp1)$ for the quotient maps; set $T=R_-$.}
 
 \begin{lemma}[Lifts and signed coefficients]\label{lem:sph-lifts}
 The positive-dimensional lifts are dual-compatible, $R_+\cong R$, and $\widetilde R_\C\cong R_\C\times T_\C$. The category $\mathcal C$ admits a spherical structure precisely when some dual-compatible lifts with $U_0=\one$ give $T_{ij}^k=N_{ij}^k$ for all $i,j,k$.
@@ -449,7 +452,7 @@ The positive-dimensional lifts are dual-compatible, $R_+\cong R$, and $\widetild
 $\pi(U_i^*)\cong\pi(U_i)^*=V_i^*\cong V_{i^*}=\pi(U_{i^*})$.
 Sphericality gives $\dim U_i^*=\dim U_i>0$, hence $U_i^*\cong U_{i^*}$.
 
-\rev{Multiplication by $[\varepsilon]$ interchanges $[U_i]$ and $[\varepsilon\otimes U_i]$. Thus for any choice of lifts with $U_0=\one$, the elements $u_i^\pm=q_\pm([U_i])$ form a $\Z$-basis of the respective quotient $R_\pm$. Since $\pi$ sends both lifts to $V_i$, $K_0(\pi)$ induces the based-ring isomorphism $R_+\xrightarrow{\sim}R$, $u_i^+\mapsto[V_i]$. If $U_k,\varepsilon\otimes U_k$ occur in $U_i\otimes U_j$ with multiplicities $a,b$, the coefficient of $u_k^\pm$ in $u_i^\pm u_j^\pm$ is $a\pm b$. Hence} $N_{ij}^k=a+b$ and $T_{ij}^k=a-b$ give $|T_{ij}^k|\le N_{ij}^k$ and $T_{ij}^k\equiv N_{ij}^k\pmod2$. The equality $T_{ij}^k=N_{ij}^k$ means $b=0$. Lifts satisfying this for every triple span a spherical fusion subcategory mapped equivalently onto $\mathcal C$ by $\pi$. Conversely, a spherical structure supplies such lifts by a tensor section \cite[\S5.1(c)]{OstrikRank3}. \rev{Over $\C$, the complementary central idempotents $e_\pm=(1\pm[\varepsilon])/2$ give the factors $e_\pm\widetilde R_\C\cong (R_\pm)_\C$. Each has basis $e_\pm[U_i]=\bigl([U_i]\pm[\varepsilon][U_i]\bigr)/2$.}
+\rev{Multiplication by $[\varepsilon]$ interchanges $[U_i]$ and $[\varepsilon\otimes U_i]$. Thus for any choice of lifts with $U_0=\one$, the elements $u_i^\pm=q_\pm([U_i])$ form a $\Z$-basis of the respective quotient $R_\pm$. Since $\pi$ sends both lifts to $V_i$, the ring homomorphism $K_0(\pi):\widetilde R\to R$ is surjective, and its kernel is $([\varepsilon]-1)$, additively generated by $[\varepsilon\otimes U_i]-[U_i]$. The first isomorphism theorem for rings therefore gives the based-ring isomorphism $R_+\xrightarrow{\sim}R$, $u_i^+\mapsto[V_i]$. If $U_k,\varepsilon\otimes U_k$ occur in $U_i\otimes U_j$ with multiplicities $a,b$, the coefficient of $u_k^\pm$ in $u_i^\pm u_j^\pm$ is $a\pm b$. Hence} $N_{ij}^k=a+b$ and $T_{ij}^k=a-b$ give $|T_{ij}^k|\le N_{ij}^k$ and $T_{ij}^k\equiv N_{ij}^k\pmod2$. The equality $T_{ij}^k=N_{ij}^k$ means $b=0$. Lifts satisfying this for every triple span a spherical fusion subcategory mapped equivalently onto $\mathcal C$ by $\pi$. Conversely, a spherical structure supplies such lifts by a tensor section \cite[\S5.1(c)]{OstrikRank3}. \rev{Over $\C$, the complementary central idempotents $e_\pm=(1\pm[\varepsilon])/2$ give the factors $e_\pm\widetilde R_\C\cong (R_\pm)_\C$. Each has basis $e_\pm[U_i]=\bigl([U_i]\pm[\varepsilon][U_i]\bigr)/2$.}
 \end{proof}
 
 For the positive lifts put $x_i=\dim_{\mathcal S}(U_i)$ and $d_i=\FPdim(V_i)$. Since $\pi$ preserves squared norms \cite[proof of Theorem~7.21.12]{EGNO}, \rev{$x_i^2=|V_i|^2$, hence} $\dim(\mathcal C)=\sum_i x_i^2=\dim(\mathcal S)/2$ and $\FPdim(\mathcal C)=\sum_i d_i^2$.
@@ -827,16 +830,6 @@ Parseval and $\Tr(q)=1$ therefore imply
 \]
 This excludes the quartic case and completes the proof of
 Theorem~\ref{thm:sphericality}.
-
-
-\begingroup\revisioncolor
-\begin{corollary}\label{cor:pu-model}
-Every categorifiable fusion ring of rank four admits a pseudo-unitary categorification.
-\end{corollary}
-\begin{proof}
-Galois conjugation preserves the based Grothendieck ring. In the first case of Theorem~\ref{thm:sphericality} we may therefore take a pseudo-unitary conjugate. In the exceptional case the unitary Fibonacci product $\Fib\boxtimes\Fib$ realizes the same ring \cite[\S3.4]{LPR}. For example, if $\sigma(\sqrt5)=-\sqrt5$, every Galois conjugate of $\Fib\boxtimes\Fib^\sigma$ has global dimension $5$ and Frobenius--Perron dimension $(15+5\sqrt5)/2$.
-\end{proof}
-\endgroup
 
 \section{Central induction and indicator inequalities}\label{sec:central}
 Throughout this section, $\mathcal C$ is pseudo-unitary and carries its

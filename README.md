@@ -1,14 +1,22 @@
 # Fusion categories of rank four
 
 Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis,
-*Classifying Grothendieck rings of fusion categories of rank four*.
+*Classifying Grothendieck rings of rank-four fusion categories*.
 
-**General rank-four classification · 7 December 2026.**
+**General rank-four classification · 8 December 2026.**
 
 Repository: <https://github.com/sebastienpalcoux/fusion-categories-rank-four>
 
 [Read the manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) ·
 [Verification guide](supplementary/README.md)
+
+This dedicated repository is the authoritative source for the rank-four
+manuscript and supplementary computations. The
+matching series edition for [Hexagon](https://hexagonmath.org/2611.00645), titled
+*Grothendieck rings of complex fusion categories: rank 4*, has the same
+mathematical content and authors, with the series title. The
+[Grothendieck-ring classification repository](https://github.com/sebastienpalcoux/grothendieck-ring-classification)
+provides the series index and publication snapshots.
 
 The manuscript proves that every complex fusion category of rank four admits
 a spherical structure. It consequently classifies the Grothendieck rings
@@ -44,7 +52,7 @@ Section 3 follows the preliminaries and is organized around a sharper
 dichotomy: a rank-four category has a pseudo-unitary Galois conjugate, or
 has global dimension 5 and the Fibonacci-product fusion ring. It reuses
 the existing character identities, d-number criterion and rank-two input.
-Corollary 3.6 consequently gives a pseudo-unitary model of every
+Corollary 3.2 consequently gives a pseudo-unitary model of every
 categorifiable rank-four fusion ring. The family restrictions, exclusion
 examples and dimension bound are applied to that model.
 
@@ -114,12 +122,14 @@ pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex
 
 The bibliography is included in `manuscript.tex`; BibTeX is not required.
 The manuscript uses the supplied 11-point AMS article format and standard
-one-inch margins on all four sides. The compiled manuscript has 21 pages.
+one-inch margins on all four sides. The supplied PDF has 22 pages; pagination
+can vary with the TeX engine.
 
 ## Provenance
 
-This release, dated **7 December 2026**, extends the authors' revised
+This release, dated **8 December 2026**, extends the authors' revised
 DPP manuscript of 9 November 2026 from pivotal categorifications to all
 complex fusion categories of rank four.
 
 The manuscript retains the general research-assistance disclosure.
+
